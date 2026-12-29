@@ -40,4 +40,4 @@ From the game's own website folder, `website/site/`: gameplay clips, ballparks, 
 
 `studio/desk.png` is pixel art drawn for this site. The monitor shows gameplay from the three games.
 
-`studio/wizard.png` and `videos/wizard.mp4` are pixel art drawn and animated for this site (480 by 270 pixels, scaled up four times, 12 frames a second, 18-second loop). The wizard is a character, not a portrait. The code on the monitor is a joke, not real game code. The pictures that follow it come from the site's own clips of Reverie of Fear, Star Sluggers and Elmetto.
+`studio/coding-wizard.png` and `videos/coding-wizard.mp4` are a pixel-art animation built from a picture supplied for this site (12 frames a second, 21-second loop). The code on the monitor is a joke, not real game code. The pictures that follow it come from the site's own clips of Reverie of Fear, Star Sluggers and Elmetto.
