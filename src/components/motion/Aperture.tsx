@@ -57,7 +57,7 @@ export function Aperture({ logo, intro, art }: { logo: ReactNode; intro: ReactNo
     const draw = (time: number) => {
       frame = visible ? requestAnimationFrame(draw) : 0;
       const p = clamp(-section.getBoundingClientRect().top / Math.max(1, section.offsetHeight - H));
-      const open = ease(ramp(p, 0.04, 0.68));
+      const open = ease(ramp(p, 0.04, 0.8));
       const quiet = 1 - ramp(p, 0, 0.3);
       reach += ((inside ? 1 : 0) - reach) * 0.08;
 
@@ -77,15 +77,15 @@ export function Aperture({ logo, intro, art }: { logo: ReactNode; intro: ReactNo
       artEl.style.clipPath = `inset(${topEdge + up}px 0 ${Math.max(0, H - bottomEdge - down)}px)`;
       artEl.style.opacity = String(ramp(p, 0.03, 0.2));
       artEl.style.visibility = p > 0.03 ? 'visible' : 'hidden';
-      artEl.style.setProperty('--show', String(ease(ramp(p, 0.5, 0.8))));
+      artEl.style.setProperty('--show', String(ease(ramp(p, 0.3, 0.55))));
       artInner.style.transform = `scale(${1.16 - 0.16 * ease(ramp(p, 0.04, 1))})`;
-      const logoOut = ramp(p, 0.14, 0.4);
+      const logoOut = ramp(p, 0.1, 0.34);
       logoEl.style.opacity = String(1 - logoOut);
       logoEl.style.transform = `scale(${1 + logoOut * 0.1})`;
       const introOut = ramp(p, 0.01, 0.12);
       introEl.style.opacity = String(1 - introOut);
       introEl.style.visibility = introOut === 1 ? 'hidden' : 'visible';
-      page.toggleAttribute('data-docked', p > 0.66);
+      page.toggleAttribute('data-docked', p > 0.78);
     };
 
     const reset = () => {

@@ -1,11 +1,13 @@
 import type { Band } from '@/components/brand/spectrum';
 import { gameWebsiteUrl } from '@/lib/site';
+import { parks } from './star-sluggers';
 
 export interface Media {
   src: string;
   /** Short silent loop shown over the picture. The picture stays for reduced motion. */
   video?: string;
   alt: string;
+  title?: string;
   caption?: string;
   /** Wide items take the full row, the rest share one. */
   wide?: boolean;
@@ -22,6 +24,9 @@ export interface Game {
   band: Band;
   /** One line, used on cards. */
   tagline: string;
+  /** The line under the logo on the game's own page. */
+  hook: string;
+  role: 'Developed' | 'Published';
   description: string;
   synopsis: string;
   status: string;
@@ -29,15 +34,16 @@ export interface Game {
   logo: { src: string; width: number; height: number; size: 'wide' | 'block' };
   hero: Media;
   panel: Media;
-  /** The game being played, never artwork. */
-  gameplay: Media;
+  /** What fills the screen on the homepage. The first is always the game being played, never artwork. */
+  preview: Media[];
   featuresHeading: string;
   features: { title: string; text: string }[];
   cast?: { heading: string; folder: string; names: [file: string, name: string][] };
   galleryHeading: string;
   gallery: Media[];
   websiteUrl?: string;
-  credit?: string;
+  /** Live places to follow this game. Check each one opens before adding it. */
+  links: { name: string; href: string }[];
   socialImage: { url: string; width: number; height: number; type: string; alt: string };
 }
 
@@ -51,18 +57,25 @@ export const games: Game[] = [
     title: 'Reverie of Fear',
     band: 'reverie',
     tagline: 'Co-op horror deck-builder',
+    hook: 'Nobody plays the killer. Everybody fears it.',
+    role: 'Developed',
     description: "A cooperative horror deck-builder for 1–5 players, inspired by '80s slashers. No one plays the monster: the Slasher runs itself.",
     synopsis: "Face an unstoppable Slasher alone or with friends. Play as familiar '80s survivor archetypes, build your deck, and work together to survive an escalating night of horror.",
     status: 'In development',
     facts: [
       { name: 'Players', value: '1–5, co-op' },
       { name: 'Genre', value: 'Horror deck-builder' },
-      { name: 'Status', value: 'In development' },
+      { name: 'Developed by', value: 'Sector Z Studios' },
     ],
     logo: { src: '/images/reverie/title.png', width: 1530, height: 277, size: 'wide' },
     hero: { src: '/images/reverie/hero.jpg', video: '/videos/reverie-hero.mp4', alt: 'A lone survivor on a rain-soaked street beneath a teal sky and red streetlights' },
     panel: { src: '/images/reverie/panel.jpg', video: '/videos/reverie-panel.mp4', alt: '' },
-    gameplay: { whole: true, src: '/images/reverie/gameplay.jpg', alt: 'Two survivors at a dark lakeside campfire, with a hand of cards along the bottom of the screen', caption: 'Gameplay, still in development' },
+    preview: [
+      { whole: true, src: '/images/reverie/gameplay.jpg', alt: 'Two survivors at a dark lakeside campfire, with a hand of cards along the bottom of the screen', caption: 'Gameplay, still in development' },
+      { src: '/images/reverie/lake.jpg', alt: 'Two survivors holding each other at the edge of a dark lake', caption: 'Artwork' },
+      { src: '/images/reverie/hook.jpg', alt: 'A rusted hook hanging beside a cabin door as a survivor looks in', caption: 'Artwork' },
+      { src: '/images/reverie/tapes.jpg', alt: 'A camcorder pointed at a shelf of horror tapes, one of them glowing red', caption: 'Artwork' },
+    ],
     featuresHeading: 'Your part in the horror',
     features: [
       { title: 'Find your role', text: "Step into an '80s slasher archetype and work together to keep your fellow survivors alive." },
@@ -76,72 +89,80 @@ export const games: Game[] = [
     },
     galleryHeading: 'The world of Reverie',
     gallery: [
-      { src: '/images/reverie/survivors.jpg', alt: 'Five survivors standing together under a yellow streetlight in the rain', caption: 'Artwork', wide: true, position: '50% 30%' },
-      { tall: true, src: '/images/reverie/slasher.jpg', alt: 'A masked figure in a long coat holding a red blade', caption: 'Artwork' },
-      { tall: true, src: '/images/reverie/saving-friend.jpg', alt: 'A survivor pulling a fallen friend to safety in the rain', caption: 'Artwork' },
-      { src: '/images/reverie/video-store.jpg', alt: 'An empty video store at dusk with tapes scattered across the floor', caption: 'Artwork', wide: true },
+      { src: '/images/reverie/video-store.jpg', alt: 'An empty video store at dusk with tapes scattered across the floor', caption: 'Artwork' },
+      { src: '/images/reverie/lake-man.jpg', alt: 'A drowned man face down in a lake lit by dock lights', caption: 'Artwork' },
+      { whole: true, src: '/images/reverie/gameplay.jpg', alt: 'Two survivors at a dark lakeside campfire, with a hand of cards along the bottom of the screen', caption: 'Gameplay, still in development' },
+      { src: '/images/reverie/dock.jpg', alt: 'A boot smashing through the boards of a dock', caption: 'Artwork' },
+      { src: '/images/reverie/hook.jpg', alt: 'A rusted hook hanging beside a cabin door as a survivor looks in', caption: 'Artwork' },
+      { src: '/images/reverie/survivors.jpg', alt: 'Five survivors standing together under a yellow streetlight in the rain', caption: 'Artwork', position: '50% 30%' },
     ],
     websiteUrl: gameWebsiteUrl,
+    links: [{ name: 'Website', href: gameWebsiteUrl }],
     socialImage: social('reverie', 'Reverie of Fear promotional artwork', 673),
   },
   {
     slug: 'star-sluggers',
     title: 'Star Sluggers',
     band: 'starSluggers',
-    tagline: 'Arcade baseball with jet skis',
+    tagline: 'Arcade baseball',
+    hook: 'Arcade baseball with jet skis.',
+    role: 'Published',
     description: 'Arcade baseball where the outfield might be an ocean, and the shortstop might be an octopus. Coming to Steam.',
     synopsis: 'Arcade baseball where the outfield might be an ocean, and the shortstop might be an octopus. Every ballpark has its own rules, and every star has a swing nobody else can do.',
     status: 'Coming to Steam',
     facts: [
       { name: 'Players', value: 'Up to 4 on a couch, or online' },
-      { name: 'Genre', value: 'Arcade baseball' },
-      { name: 'Status', value: 'Coming to Steam' },
+      { name: 'Developed by', value: 'Green Paint Productions' },
+      { name: 'Published by', value: 'Sector Z Studios' },
     ],
     logo: { src: '/images/star-sluggers/logo.webp', width: 1000, height: 595, size: 'block' },
     hero: { src: '/images/star-sluggers/hero.jpg', video: '/videos/star-sluggers-hero.mp4', alt: 'An outfielder on a jet ski leaps for a fly ball at a beach ballpark' },
     panel: { src: '/images/star-sluggers/panel.jpg', video: '/videos/star-sluggers-panel.mp4', alt: '' },
-    gameplay: { whole: true, src: '/images/star-sluggers/home_run.jpg', alt: 'A home run celebration above the waterfalls of a golf course ballpark', caption: 'Gameplay' },
-    featuresHeading: 'Not your usual nine innings',
+    preview: [
+      { whole: true, src: '/images/star-sluggers/home_run.jpg', alt: 'A home run celebration above the waterfalls of a golf course ballpark', caption: 'Gameplay' },
+      ...parks.filter(({ title }) => ['Stardust Station', 'Glacier Peak', 'Casino Heist'].includes(title!)),
+    ],
+    featuresHeading: 'Bring a friend, or three',
     features: [
-      { title: '14 ballparks, 14 sets of rules', text: 'Play on an ice rink, inside a volcano, or on an asteroid where 900-yard homers are real. The gophers have a tee time.' },
-      { title: 'A move for every star', text: 'Each star has their own Star Swing and Star Pitch. Freeze a fielder, hatch three eggs from one ball, or steer it yourself until it lands.' },
-      { title: 'Play it your way', text: 'Share a couch with up to four players, go online with friends, or take on a tournament and mini games like Home Run Derby.' },
+      { title: 'One couch', text: 'Up to four players on one screen. Face off, or share a team and split the jobs.' },
+      { title: 'Or two couches', text: 'Invite your friends and play online.' },
+      { title: 'A cup to win', text: 'A knockout tournament for four or eight teams, with friends or the computer in any seat.' },
+      { title: 'Mini games', text: 'Home Run Derby, Target Smash, Pitcher\'s Gauntlet, Glove Work and Base Dash.' },
     ],
-    cast: {
-      heading: '24 stars, and 8 more to earn',
-      folder: '/images/star-sluggers/stars',
-      names: [['kip', 'Comet Kip'], ['cinder', 'Captain Cinder'], ['pip', 'Professor Pip'], ['frostbite', 'Frostbite'], ['bruno', 'Brickjaw Bruno'], ['zora', 'Zippy Zora'], ['presto', 'Presto'], ['mabel', 'Magma Mabel'], ['rook', 'Captain Rook'], ['fenn', 'Flicker Fenn'], ['sunny', 'Sunny'], ['sasha', 'Silk Sasha'], ['rocky', 'Rocky Rooster'], ['quill', 'Quill'], ['shelly', 'Turtlebraw'], ['pixel', 'Pixel'], ['grizz', 'Grizz'], ['juno', 'Dusty Juno'], ['gus', 'Gizmo Gus'], ['oskar', 'Ironclad Oskar'], ['moe', 'Moe the Mole'], ['cactus_jack', 'Cactus Jack'], ['ramsey', 'Ramsey'], ['amigo', 'Amigo']],
-    },
-    galleryHeading: 'Pick a ballpark',
+    galleryHeading: 'Play ball',
     gallery: [
-      { src: '/images/star-sluggers/parks/stardust_station.webp', alt: 'A purple baseball field on an asteroid station', caption: 'Stardust Station. The ball flies twice as far.', wide: true },
-      { src: '/images/star-sluggers/parks/glacier_peak.webp', alt: 'A baseball field made of ice, ringed by snowy cabins', caption: 'Glacier Peak. The whole field is an ice rink.' },
-      { src: '/images/star-sluggers/parks/haunted_hollow.webp', alt: 'A dark baseball field surrounded by crooked houses and a giant pumpkin', caption: 'Haunted Hollow. Only the ball glows.' },
-      { src: '/images/star-sluggers/parks/magma_foundry.webp', alt: 'A baseball field inside a glowing volcano', caption: 'Magma Foundry. Lava takes more of the outfield every inning.' },
-      { src: '/images/star-sluggers/parks/casino_heist.webp', alt: 'A baseball field inside a red and gold casino with a roulette wheel behind home plate', caption: 'Casino Heist. The crew is already at the vault.' },
-      { src: '/images/star-sluggers/rocky.jpg', video: '/videos/star-sluggers-rocky.mp4', alt: 'Rocky Rooster making his entrance', caption: 'Rocky Rooster makes an entrance.' },
-      { src: '/images/star-sluggers/cinder.jpg', video: '/videos/star-sluggers-cinder.mp4', alt: 'Captain Cinder, a parrot pirate, taking aim', caption: 'Captain Cinder takes aim.' },
+      { whole: true, src: '/images/star-sluggers/home_run.jpg', alt: 'A home run celebration above the waterfalls of a golf course ballpark', caption: 'Gone.' },
+      { src: '/images/star-sluggers/hero.jpg', video: '/videos/star-sluggers-hero.mp4', alt: 'An outfielder on a jet ski leaps for a fly ball at a beach ballpark', caption: 'A jet ski makes the catch.' },
+      { whole: true, src: '/images/star-sluggers/couch.jpg', alt: 'The couch versus screen, with four controllers split between two teams', caption: 'Four players, two teams, one couch.' },
+      { src: '/images/star-sluggers/frostbite.jpg', video: '/videos/star-sluggers-frostbite.mp4', alt: 'Frostbite the yeti making his entrance', caption: 'Frostbite makes an entrance.' },
     ],
-    credit: 'Developed by Green Paint Productions. Published by Sector Z Studios.',
+    links: [{ name: 'Discord', href: 'https://discord.gg/APmqta8nAQ' }, { name: 'YouTube', href: 'https://www.youtube.com/@StarSluggers' }],
     socialImage: social('star-sluggers', 'Star Sluggers gameplay at a beach ballpark'),
   },
   {
     slug: 'elmetto',
     title: 'Elmetto',
     band: 'elmetto',
-    tagline: 'The fantasy football roguelike',
+    tagline: 'Fantasy football roguelike',
+    hook: 'Draft a team. Break the league.',
+    role: 'Developed',
     description: 'Elmetto is the fantasy football roguelike. Draft a team, stack upgrades, and beat a new rival every week. Coming to Steam.',
     synopsis: 'Draft a team of football players, set your lineup, and watch every play turn into points. Win the week, spend your winnings, and come back with something ridiculous.',
     status: 'Coming to Steam',
     facts: [
       { name: 'Players', value: '1' },
       { name: 'Genre', value: 'Fantasy football roguelike' },
-      { name: 'Status', value: 'Coming to Steam' },
+      { name: 'Developed by', value: 'Sector Z Studios' },
     ],
     logo: { src: '/images/elmetto/logo.webp', width: 1200, height: 687, size: 'block' },
     hero: { src: '/images/elmetto/hero.jpg', video: '/videos/elmetto-hero.mp4', alt: 'An inked running back leaping out of a torn red background with the ball under one arm' },
     panel: { src: '/images/elmetto/panel.jpg', video: '/videos/elmetto-panel.mp4', alt: '', position: '50% 14%' },
-    gameplay: { whole: true, src: '/images/elmetto/score.jpg', video: '/videos/elmetto-score.mp4', alt: 'A quarterback scores fantasy points while the total climbs toward the rival team', caption: 'Gameplay, still in development' },
+    preview: [
+      { whole: true, src: '/images/elmetto/score.jpg', video: '/videos/elmetto-score.mp4', alt: 'A quarterback scores fantasy points while the total climbs toward the rival team', caption: 'Gameplay, still in development' },
+      { whole: true, src: '/images/elmetto/draft.jpg', alt: 'Three player cards on offer in the draft', caption: 'Pick one of three.' },
+      { whole: true, src: '/images/elmetto/shop.jpg', alt: 'The shop between weeks, with players, upgrades, packs and a perk for sale', caption: 'Spend your winnings.' },
+      { whole: true, src: '/images/elmetto/bonus.jpg', alt: 'A diving receiver as a team bonus pushes the score to 81.3', caption: 'Start two from the same team and collect.' },
+    ],
     featuresHeading: 'One more week',
     features: [
       { title: 'Draft your squad', text: 'Three players on offer, one pick. Build around a star quarterback or load up on receivers, then live with it.' },
@@ -150,11 +171,14 @@ export const games: Game[] = [
     ],
     galleryHeading: 'From draft day to kickoff',
     gallery: [
-      { whole: true, src: '/images/elmetto/draft.jpg', alt: 'Three player cards on offer in the draft', caption: 'Pick one.', wide: true },
+      { whole: true, src: '/images/elmetto/draft.jpg', alt: 'Three player cards on offer in the draft', caption: 'Pick one of three.' },
       { whole: true, src: '/images/elmetto/coaches.jpg', alt: 'Four coaches to choose from, each with a bonus and a drawback', caption: 'Pick your coach.' },
       { whole: true, src: '/images/elmetto/lineup.jpg', alt: 'A weekly matchup with seven starters, a bench and the projected score', caption: 'Set your lineup.' },
-      { whole: true, wide: true, src: '/images/elmetto/bonus.jpg', alt: 'A diving receiver as a team bonus pushes the score to 81.3', caption: 'Start two from the same team and collect.' },
+      { whole: true, src: '/images/elmetto/score.jpg', video: '/videos/elmetto-score.mp4', alt: 'A quarterback scores fantasy points while the total climbs toward the rival team', caption: 'Watch it add up.' },
+      { whole: true, src: '/images/elmetto/results.jpg', alt: 'A 97.4 to 81.3 loss to the Iron Wolves', caption: 'Lose by 16.' },
+      { whole: true, src: '/images/elmetto/shop.jpg', alt: 'The shop between weeks, with players, upgrades, packs and a perk for sale', caption: 'Go shopping about it.' },
     ],
+    links: [],
     socialImage: social('elmetto', 'Elmetto, the fantasy football roguelike'),
   },
 ];

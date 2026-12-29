@@ -12,6 +12,7 @@ export const studioSocialImage = {
   type: 'image/png',
   alt: 'Sector Z Studios',
 };
+export const tagline = 'Games worth staying up for.';
 export const siteDescription = "Sector Z Studios is an independent game studio. Home of Reverie of Fear, Star Sluggers and Elmetto.";
 
 export function pageMetadata(title: string, description: string, path: string, image = studioSocialImage): Metadata {

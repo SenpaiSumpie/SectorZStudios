@@ -14,7 +14,7 @@ export function Trio({ games, priority }: { games: Game[]; priority?: boolean })
           <span className="trio-art"><Loop media={game.panel} sizes="(max-width: 820px) 100vw, 50vw" priority={priority} /></span>
           <span className="trio-copy">
             <Image src={game.logo.src} alt={game.title} width={game.logo.width} height={game.logo.height} sizes="420px" className={`game-logo game-logo--${game.logo.size}`} />
-            <span className="trio-line"><span>{game.tagline}</span><span>{game.status}</span></span>
+            <span className="trio-line"><span>{game.tagline}</span><span>{game.status}</span><span>{game.role} by Sector Z Studios</span></span>
           </span>
         </Link>
       ))}

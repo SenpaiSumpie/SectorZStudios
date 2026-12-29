@@ -2,7 +2,10 @@ import Link from 'next/link';
 import { Logotype } from '@/components/brand/Logotype';
 import { SpectrumBar } from '@/components/brand/SpectrumBar';
 import { games } from '@/data/games';
-import { socialLinks } from '@/lib/site';
+import { socialLinks, tagline } from '@/lib/site';
+
+// The studio's own accounts first, then each game's.
+const follow = [...socialLinks, ...games.flatMap(({ title, links }) => links.map(({ name, href }) => ({ name: `${title} ${name === 'Website' ? 'website' : `on ${name}`}`, href })))];
 
 export function Signal() {
   return (
@@ -14,19 +17,19 @@ export function Signal() {
       </div>
       <div className="site-shell">
         <div className="footer-top">
-          <p>An independent game studio. Three games on the way.</p>
+          <p>{tagline}</p>
           <nav aria-label="Footer navigation">
             {games.map(({ slug, title }) => <Link key={slug} href={`/games/${slug}`}>{title}</Link>)}
             <Link href="/studio">About the studio</Link>
+            <Link href="/press">Press kit</Link>
             <Link href="/support">Contact & support</Link>
           </nav>
-          {socialLinks.length > 0 && (
-            <ul className="social-links" aria-label="Follow Sector Z Studios">
-              {socialLinks.map(({ name, href }) => (
-                <li key={name}><a href={href} rel="me">{name} <span aria-hidden="true">↗</span></a></li>
-              ))}
+          <div className="follow">
+            <h2>Follow along</h2>
+            <ul>
+              {follow.map(({ name, href }) => <li key={href}><a href={href}>{name} <span aria-hidden="true">↗</span></a></li>)}
             </ul>
-          )}
+          </div>
         </div>
         <div className="footer-bottom">
           <p>© {new Date().getFullYear()} Sector Z Studios</p>

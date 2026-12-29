@@ -1,47 +1,45 @@
 import type { CSSProperties } from 'react';
+import type { Metadata } from 'next';
+import Image from 'next/image';
 import { Aperture } from '@/components/motion/Aperture';
 import { Words } from '@/components/motion/Words';
-import { Shot } from '@/components/games/Shot';
+import { Stage } from '@/components/games/Stage';
 import { Trio } from '@/components/games/Trio';
 import { ActionLink } from '@/components/ui/ActionLink';
+import { Desk } from '@/components/brand/Desk';
 import { Logotype } from '@/components/brand/Logotype';
 import { bands } from '@/components/brand/spectrum';
 import { games } from '@/data/games';
-import { pageMetadata, siteDescription, studioSocialImage } from '@/lib/site';
+import { pageMetadata, siteDescription, studioSocialImage, tagline } from '@/lib/site';
 
-export const metadata = pageMetadata('Independent Games', siteDescription, '/', studioSocialImage);
+const title = 'Sector Z Studios — Independent Games';
+export const metadata: Metadata = { ...pageMetadata(title, siteDescription, '/', studioSocialImage), title: { absolute: title } };
 
 export default function Home() {
   return (
     <>
       <Aperture
         logo={<h1 id="studio-name"><Logotype glow /></h1>}
-        intro={<p>Independent games. A slasher night, a baseball league and a football season, all on the way.</p>}
+        intro={<p>{tagline}</p>}
         art={<Trio games={games} priority />}
       />
 
-      <section className="site-shell statement band-studio" aria-label="What we make">
-        <p><Words effect="light">A night you can only survive together. A ballpark with an ocean in the outfield. A football season built one draft pick at a time.</Words></p>
-      </section>
-
       {games.map((game) => (
-        <section key={game.slug} className="site-shell feature" style={{ '--band': bands[game.band].accent } as CSSProperties} aria-labelledby={`${game.slug}-heading`}>
-          <Shot media={{ ...game.gameplay, wide: true }} />
-          <div className="split">
-            <h2 id={`${game.slug}-heading`} className="heading"><Words effect="widen">{game.title}</Words></h2>
-            <div>
-              <p className="lead">{game.description}</p>
-              <ActionLink href={`/games/${game.slug}`}>{`See ${game.title}`}</ActionLink>
-            </div>
-          </div>
+        <section key={game.slug} style={{ '--band': bands[game.band].accent } as CSSProperties} aria-labelledby={`${game.slug}-heading`}>
+          <Stage items={game.preview} label={`${game.title} pictures`}>
+            <h2 id={`${game.slug}-heading`}><Image src={game.logo.src} alt={game.title} width={game.logo.width} height={game.logo.height} sizes="520px" className={`game-logo game-logo--${game.logo.size}`} /></h2>
+            <p className="lead">{game.description}</p>
+            <ActionLink href={`/games/${game.slug}`}>{`See ${game.title}`}</ActionLink>
+          </Stage>
         </section>
       ))}
 
-      <section className="site-shell split section-block band-studio" aria-labelledby="about-heading">
-        <h2 id="about-heading" className="heading"><Words effect="widen">Small studio, big swings</Words></h2>
-        <div>
-          <p className="lead">I&apos;m the developer behind Sector Z Studios. I&apos;m making Reverie of Fear and Elmetto, and publishing Star Sluggers from Green Paint Productions.</p>
-          <ActionLink href="/studio" variant="secondary">About the studio</ActionLink>
+      <section className="desk-section band-studio" aria-labelledby="about-heading">
+        <Desk />
+        <div className="desk-copy">
+          <h2 id="about-heading" className="heading"><Words effect="widen">Small studio, big swings</Words></h2>
+          <p className="lead">Hey, I&apos;m Max. Sometimes making games means surviving an &apos;80s horror movie with friends. Sometimes it means playing baseball on an asteroid.</p>
+          <ActionLink href="/studio">Read the story</ActionLink>
         </div>
       </section>
     </>

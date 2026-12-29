@@ -24,6 +24,10 @@ Open http://localhost:3105. The existing stack is Next.js App Router, React, Typ
 ## Content and pages
 
 - `src/data/games.ts`: everything each game page shows: logo, text, facts, pictures and clips. Adding a game here adds it to the homepage, `/games`, the footer and the sitemap.
+- `src/data/star-sluggers.ts`, `encounter.ts`, `elmetto.ts`: the facts behind the playable sections (star picker, card table, score builder). Names, numbers and rules come from the games, so update them when a game changes.
+- `src/components/play/`: those three sections. `src/components/games/Stage.tsx`: the fullscreen picture with a strip to pick from.
+- `/press`: logos in `public/press/`, plus each game's facts and pictures.
+- Each game's `links` appear on its page and in the footer. Open a link yourself before adding it.
 - `src/data/devlog.ts`: intentionally empty until real development articles are ready to publish.
 - `src/lib/site.ts`: canonical origin, game-site destination, and shared metadata.
 - `src/lib/site.ts` also holds `socialLinks`: the footer shows a profile only once it is listed there.
