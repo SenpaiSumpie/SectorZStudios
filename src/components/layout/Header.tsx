@@ -1,12 +1,15 @@
 'use client';
 
+import type { CSSProperties } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { Logotype } from '@/components/brand/Logotype';
+import { bands } from '@/components/brand/spectrum';
 
 const navigation = [
-  { name: 'Reverie of Fear', href: '/games/reverie-of-fear' },
-  { name: 'About', href: '/studio' },
-  { name: 'Support', href: '/support' },
+  { name: 'Reverie of Fear', href: '/games/reverie-of-fear', band: bands.reverie },
+  { name: 'About', href: '/studio', band: bands.studio },
+  { name: 'Support', href: '/support', band: bands.support },
 ];
 
 export function Header() {
@@ -14,10 +17,10 @@ export function Header() {
   return (
     <header className="site-header">
       <div className="site-shell header-inner">
-        <Link href="/" className="wordmark" aria-label="Sector Z Studios home">SECTOR Z<span>STUDIOS</span></Link>
+        <Link href="/" className="wordmark" aria-label="Sector Z Studios home"><Logotype /></Link>
         <nav aria-label="Main navigation">
-          {navigation.map(({ name, href }) => (
-            <Link key={href} href={href} aria-current={pathname === href ? 'page' : undefined}>{name}</Link>
+          {navigation.map(({ name, href, band }) => (
+            <Link key={href} href={href} style={{ '--band': band.accent } as CSSProperties} aria-current={pathname === href ? 'page' : undefined}>{name}</Link>
           ))}
         </nav>
       </div>

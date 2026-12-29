@@ -1,68 +1,52 @@
 import Image from 'next/image';
-import Link from 'next/link';
 import { ActionLink } from '@/components/ui/ActionLink';
-import { ReverieArtwork } from '@/components/ReverieArtwork';
+import { Logotype } from '@/components/brand/Logotype';
+import { SpectrumBar } from '@/components/brand/SpectrumBar';
 import { games } from '@/data/games';
-import { pageMetadata, siteDescription } from '@/lib/site';
+import { pageMetadata, siteDescription, studioSocialImage } from '@/lib/site';
 
-export const metadata = pageMetadata('Independent Games', siteDescription, '/');
+export const metadata = pageMetadata('Independent Games', siteDescription, '/', studioSocialImage);
 
 export default function Home() {
   const game = games[0];
   return (
     <>
-      <section className="site-shell home-hero" aria-labelledby="intro-heading">
-        <div className="hero-copy">
-          <p className="eyebrow"><span className="status-dot" />Solo developer. Independent studio.</p>
-          <h1 id="intro-heading">Independent<br />games.<span className="hero-subline">Starting with</span><span className="hero-game-name">Reverie of Fear.</span></h1>
-          <p className="hero-description">A solo independent game studio. Currently developing Reverie of Fear, a cooperative horror deck-builder inspired by &apos;80s slashers.</p>
-          <ActionLink href="/games/reverie-of-fear">Explore Reverie of Fear</ActionLink>
-          <div className="hero-note"><span className="index-label">01 / THE FIRST GAME</span><span>In development</span></div>
-        </div>
-        <ReverieArtwork priority className="hero-art" />
+      <section className="marquee" aria-labelledby="studio-name">
+        <SpectrumBar ignite />
+        <h1 id="studio-name" className="site-shell"><Logotype glow /></h1>
+        <SpectrumBar ignite reverse />
       </section>
 
-      <div className="site-shell">
-        <div className="game-facts" aria-label="Reverie of Fear at a glance">
-          <div><span className="eyebrow">Players</span><strong>1–5 survivors</strong></div>
-          <div><span className="eyebrow">The experience</span><strong>Cooperative horror</strong></div>
-          <div><span className="eyebrow">Your next move</span><strong>In the cards</strong></div>
-          <span className="facts-end" aria-hidden="true">SZ / 001</span>
-        </div>
-      </div>
+      <section className="site-shell home-intro">
+        <p>One developer making independent games, starting with a co-op horror deck-builder inspired by &apos;80s slashers.</p>
+        <ActionLink href="/games/reverie-of-fear">See Reverie of Fear</ActionLink>
+      </section>
 
-      <section className="site-shell featured-section" aria-labelledby="featured-heading">
-        <div className="section-label"><span>01 — THE FIRST GAME</span><span>REVERIE OF FEAR</span></div>
-        <div className="feature-grid">
-          <figure className="night-art">
-            <div><Image src="/images/reverie/night.png" alt="A survivor facing shadowy figures on a rain-soaked street" fill sizes="(max-width: 760px) 100vw, 55vw" className="object-cover" /></div>
-            <figcaption>Reverie of Fear · Game artwork</figcaption>
-          </figure>
-          <div className="feature-copy">
-            <p className="eyebrow">An &apos;80s nightmare. A shared survival story.</p>
-            <h2 id="featured-heading">One night.<br />Survive <em>together.</em></h2>
-            <p>{game.synopsis[0]}</p>
-            <p className="small-copy">1–5 players · Cooperative horror deck-building</p>
-            <ActionLink href="/games/reverie-of-fear" variant="secondary">Meet Reverie of Fear</ActionLink>
+      <section className="band-reverie" aria-labelledby="featured-heading">
+        <div className="feature-art">
+          <Image src={game.heroImage} alt="A lone survivor on a rain-soaked street beneath a teal sky and red streetlights" fill priority sizes="100vw" className="object-cover" />
+          <h2 id="featured-heading"><Image src="/images/reverie/title.png" alt="Reverie of Fear" width={1530} height={277} sizes="(max-width: 760px) 90vw, 620px" /></h2>
+        </div>
+        <div className="site-shell feature-row">
+          <div>
+            <p className="lead">{game.synopsis[0]}</p>
+            <ActionLink href="/games/reverie-of-fear" variant="secondary">About the game</ActionLink>
           </div>
+          <dl className="facts">
+            <div><dt>Players</dt><dd>1–5, solo or co-op</dd></div>
+            <div><dt>Genre</dt><dd>Horror deck-builder</dd></div>
+            <div><dt>Status</dt><dd>In development</dd></div>
+          </dl>
         </div>
       </section>
 
-      <section className="about-band" aria-labelledby="about-heading">
-        <div className="site-shell about-grid">
-          <div><p className="eyebrow">02 — BEHIND SECTOR Z</p><h2 id="about-heading">One developer.<br /><em>Sector Z Studios.</em></h2></div>
-          <div className="about-copy">
-            <p>I&apos;m the developer behind Sector Z Studios. I&apos;m currently focused on bringing my first game, Reverie of Fear, to release.</p>
-            <p>This is where I&apos;ll share the games I make and the progress along the way.</p>
-            <Link href="/studio" className="text-link">About the studio <span aria-hidden="true">↗</span></Link>
-          </div>
+      <section className="site-shell split band-studio" aria-labelledby="about-heading">
+        <h2 id="about-heading" className="heading">One developer</h2>
+        <div>
+          <p className="lead">I&apos;m the developer behind Sector Z Studios. I&apos;m currently focused on bringing my first game, Reverie of Fear, to release.</p>
+          <p>This is where I&apos;ll share the games I make and the progress along the way.</p>
+          <ActionLink href="/studio" variant="secondary">About the studio</ActionLink>
         </div>
-      </section>
-
-      <section className="site-shell closing-section">
-        <p className="eyebrow">THE FIRST CHAPTER</p>
-        <h2>Step into <em>Reverie.</em></h2>
-        <ActionLink href="/games/reverie-of-fear">Explore the game</ActionLink>
       </section>
     </>
   );

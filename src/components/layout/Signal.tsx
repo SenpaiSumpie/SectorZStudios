@@ -1,12 +1,15 @@
 import Link from 'next/link';
+import { Logotype } from '@/components/brand/Logotype';
+import { SpectrumBar } from '@/components/brand/SpectrumBar';
 import { gameWebsiteUrl, socialLinks } from '@/lib/site';
 
 export function Signal() {
   return (
     <footer className="site-footer">
+      <SpectrumBar className="footer-bar" />
       <div className="site-shell">
         <div className="footer-top">
-          <Link href="/" className="wordmark" aria-label="Sector Z Studios home">SECTOR Z<span>STUDIOS</span></Link>
+          <Link href="/" className="wordmark" aria-label="Sector Z Studios home"><Logotype /></Link>
           <p>A solo independent game studio.<br />Currently making Reverie of Fear.</p>
           <nav aria-label="Footer navigation">
             <Link href="/studio">About the studio</Link>
@@ -24,7 +27,6 @@ export function Signal() {
         <div className="footer-bottom">
           <p>© {new Date().getFullYear()} Sector Z Studios</p>
           <div><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link></div>
-          <span>Independent by design.</span>
         </div>
       </div>
     </footer>

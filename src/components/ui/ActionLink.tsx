@@ -7,9 +7,8 @@ export function ActionLink({ href, children, variant = 'primary', className }: {
   variant?: 'primary' | 'secondary';
   className?: string;
 }) {
-  const content = <>{children}<span aria-hidden="true" className="action-arrow">↗</span></>;
   const classes = cn('action-link', `action-link--${variant}`, className);
   return href.startsWith('/')
-    ? <Link href={href} className={classes}>{content}</Link>
-    : <a href={href} className={classes}>{content}</a>;
+    ? <Link href={href} className={classes}>{children}</Link>
+    : <a href={href} className={classes}>{children}<span aria-hidden="true">↗</span></a>;
 }

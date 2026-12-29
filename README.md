@@ -41,6 +41,10 @@ The game premise is grounded in `ReverieOfFear/docs/design/GAME_OVERVIEW.md`: co
 
 After an owner-approved game announcement, add its verified record and reviewed media, replace the single-game `/games` redirect with a real index, and update navigation, metadata, and the sitemap. Do not expose private pipeline projects automatically.
 
+## Look
+
+The design comes from the studio logo. `src/components/brand/` holds the traced lettering, the 21 colour steps and each page's band of the spectrum. A new game gets its own band in `spectrum.ts`. The standalone logo is `public/brand/sector-z-studios-logo.svg`.
+
 ## Release
 
 Pushing to `main` deploys to production through Vercel. Run `npm run lint` and `npm run build` first.

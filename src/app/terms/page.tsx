@@ -1,12 +1,14 @@
+import { PageBar } from '@/components/PageBar';
 import { pageMetadata, supportEmail } from '@/lib/site';
 
 export const metadata = pageMetadata('Website Terms', 'Terms for using the Sector Z Studios website and its development information.', '/terms');
 
 export default function TermsPage() {
   return (
-    <div className="min-h-screen pt-24 lg:pt-32 pb-20">
-      <div className="max-w-[65ch] mx-auto px-6 lg:px-8">
-        <h1 className="text-display text-3xl text-foreground mb-8">Website Terms</h1>
+    <>
+      <PageBar />
+      <div className="site-shell page-top legal">
+        <h1 className="heading">Website Terms</h1>
         <div className="space-y-6 text-muted leading-relaxed">
           <p>Last updated: September 30, 2026</p>
           <p>
@@ -42,6 +44,6 @@ export default function TermsPage() {
           </p>
         </div>
       </div>
-    </div>
+    </>
   );
 }

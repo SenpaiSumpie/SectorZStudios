@@ -60,7 +60,7 @@ export default async function DevlogPostPage({ params }: PageProps) {
               })}
             </span>
           </div>
-          <h1 className="text-display text-3xl sm:text-4xl lg:text-5xl text-foreground">
+          <h1 className="heading">
             {post.title}
           </h1>
         </header>
