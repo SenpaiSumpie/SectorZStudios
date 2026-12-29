@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Desk } from '@/components/brand/Desk';
+import { Wizard } from '@/components/brand/Wizard';
 import { bands } from '@/components/brand/spectrum';
 import { Words } from '@/components/motion/Words';
 import { ActionLink } from '@/components/ui/ActionLink';
@@ -19,7 +19,7 @@ export default function StudioPage() {
   return (
     <div className="band-studio">
       <section className="desk-section desk-section--top" aria-labelledby="studio-heading">
-        <Desk />
+        <Wizard />
         <div className="desk-copy">
           <h1 id="studio-heading" className="heading heading--now"><Words effect="widen">Small studio, big swings</Words></h1>
         </div>
