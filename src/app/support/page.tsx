@@ -3,7 +3,7 @@ import { Words } from '@/components/motion/Words';
 import { SupportForm } from './SupportForm';
 import { pageMetadata, supportEmail } from '@/lib/site';
 
-export const metadata = pageMetadata('Contact & Support', 'Contact the developer behind Sector Z Studios for help, feedback, or questions about Reverie of Fear.', '/support');
+export const metadata = pageMetadata('Contact & Support', 'Contact Sector Z Studios for help, feedback, or questions about our games.', '/support');
 export default function SupportPage() {
   return (
     <div className="band-support">

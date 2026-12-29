@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { Logotype } from '@/components/brand/Logotype';
 import { SpectrumBar } from '@/components/brand/SpectrumBar';
-import { gameWebsiteUrl, socialLinks } from '@/lib/site';
+import { games } from '@/data/games';
+import { socialLinks } from '@/lib/site';
 
 export function Signal() {
   return (
@@ -13,11 +14,11 @@ export function Signal() {
       </div>
       <div className="site-shell">
         <div className="footer-top">
-          <p>A solo independent game studio. Currently making Reverie of Fear.</p>
+          <p>An independent game studio. Three games on the way.</p>
           <nav aria-label="Footer navigation">
+            {games.map(({ slug, title }) => <Link key={slug} href={`/games/${slug}`}>{title}</Link>)}
             <Link href="/studio">About the studio</Link>
             <Link href="/support">Contact & support</Link>
-            <a href={gameWebsiteUrl}>Reverie of Fear <span aria-hidden="true">↗</span></a>
           </nav>
           {socialLinks.length > 0 && (
             <ul className="social-links" aria-label="Follow Sector Z Studios">

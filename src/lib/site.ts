@@ -5,13 +5,6 @@ export const gameWebsiteUrl = 'https://reverieoffear.com';
 export const supportEmail = 'support@sectorzstudios.com';
 // Studio profiles shown in the footer. Add an entry only once the account is live.
 export const socialLinks: { name: string; href: string }[] = [];
-export const reverieSocialImage = {
-  url: '/images/reverie/social.jpg',
-  width: 1200,
-  height: 673,
-  type: 'image/jpeg',
-  alt: 'Reverie of Fear promotional artwork',
-};
 export const studioSocialImage = {
   url: '/brand/social.png',
   width: 1200,
@@ -19,7 +12,7 @@ export const studioSocialImage = {
   type: 'image/png',
   alt: 'Sector Z Studios',
 };
-export const siteDescription = "Sector Z Studios is a solo independent game studio, currently developing Reverie of Fear, a cooperative horror deck-builder inspired by '80s slashers.";
+export const siteDescription = "Sector Z Studios is an independent game studio. Home of Reverie of Fear, Star Sluggers and Elmetto.";
 
 export function pageMetadata(title: string, description: string, path: string, image = studioSocialImage): Metadata {
   return {

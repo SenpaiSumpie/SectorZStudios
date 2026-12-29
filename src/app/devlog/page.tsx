@@ -7,8 +7,8 @@ export default function DevlogPage() {
     <>
       <section className="site-shell page-top status-page">
         <h1 className="heading">Development updates</h1>
-        <p className="lead">There are no published updates here yet. Explore Reverie of Fear to learn about the game.</p>
-        <ActionLink href="/games/reverie-of-fear">See Reverie of Fear</ActionLink>
+        <p className="lead">There are no published updates here yet. Take a look at the games in the meantime.</p>
+        <ActionLink href="/games">See the games</ActionLink>
       </section>
     </>
   );

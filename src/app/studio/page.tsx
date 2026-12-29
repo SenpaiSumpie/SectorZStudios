@@ -3,19 +3,19 @@ import { Words } from '@/components/motion/Words';
 import { ActionLink } from '@/components/ui/ActionLink';
 import { pageMetadata } from '@/lib/site';
 
-export const metadata = pageMetadata('About the Studio', 'Meet the solo independent developer behind Sector Z Studios and Reverie of Fear.', '/studio');
+export const metadata = pageMetadata('About the Studio', 'Meet the independent developer behind Sector Z Studios.', '/studio');
 
 export default function StudioPage() {
   return (
     <div className="band-studio">
       <Beam band="studio" />
       <section className="site-shell page-top split">
-        <h1 className="heading heading--now"><Words effect="widen">Made by one person</Words></h1>
+        <h1 className="heading heading--now"><Words effect="widen">Small studio, big swings</Words></h1>
         <div>
-          <p className="lead">I&apos;m the developer behind Sector Z Studios. I&apos;m currently focused on bringing my first game, Reverie of Fear, to release.</p>
-          <p>This is where I&apos;ll share the games I make and the progress along the way.</p>
-          <p>Right now, that starts with an &apos;80s slasher-inspired cooperative horror deck-builder. Face the night alone or bring your friends. Everyone plays a survivor.</p>
-          <ActionLink href="/games/reverie-of-fear">See Reverie of Fear</ActionLink>
+          <p className="lead">I&apos;m the developer behind Sector Z Studios. Three games are on the way.</p>
+          <p>I&apos;m making Reverie of Fear, a co-op horror deck-builder inspired by &apos;80s slashers, and Elmetto, a fantasy football roguelike.</p>
+          <p>I&apos;m also publishing Star Sluggers, an arcade baseball game developed by Green Paint Productions.</p>
+          <ActionLink href="/games">See the games</ActionLink>
         </div>
       </section>
       <section className="site-shell section-block split">

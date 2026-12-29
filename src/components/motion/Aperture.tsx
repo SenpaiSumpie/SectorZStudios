@@ -20,10 +20,10 @@ function Bar({ side, glow }: { side: 'top' | 'bottom'; glow?: boolean }) {
 
 /**
  * The homepage opening. The logo's two bars are an aperture: they close in around the
- * studio name on load (CSS), react to the pointer, and open onto the game as you scroll.
+ * studio name on load (CSS), react to the pointer, and open onto the games as you scroll.
  * Without scripting or with reduced motion, CSS lays the same content out statically.
  */
-export function Aperture({ logo, intro, art, reveal }: { logo: ReactNode; intro: ReactNode; art: ReactNode; reveal: ReactNode }) {
+export function Aperture({ logo, intro, art }: { logo: ReactNode; intro: ReactNode; art: ReactNode }) {
   const root = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -33,7 +33,7 @@ export function Aperture({ logo, intro, art, reveal }: { logo: ReactNode; intro:
     const still = window.matchMedia('(prefers-reduced-motion: reduce)');
     const q = (s: string) => section.querySelector<HTMLElement>(s)!;
     const stage = q('.ap-stage'), artEl = q('.ap-art'), artInner = q('.ap-art-inner');
-    const logoEl = q('.ap-logo'), introEl = q('.ap-intro'), revealEl = q('.ap-reveal');
+    const logoEl = q('.ap-logo'), introEl = q('.ap-intro');
     const bars = [...section.querySelectorAll<HTMLElement>('.ap-bar')].map((el) => ({
       el,
       top: el.classList.contains('ap-bar--top'),
@@ -76,25 +76,24 @@ export function Aperture({ logo, intro, art, reveal }: { logo: ReactNode; intro:
       }
       artEl.style.clipPath = `inset(${topEdge + up}px 0 ${Math.max(0, H - bottomEdge - down)}px)`;
       artEl.style.opacity = String(ramp(p, 0.03, 0.2));
-      artInner.style.transform = `scale(${1.22 - 0.22 * ease(ramp(p, 0.04, 1))})`;
+      artEl.style.visibility = p > 0.03 ? 'visible' : 'hidden';
+      artEl.style.setProperty('--show', String(ease(ramp(p, 0.5, 0.8))));
+      artInner.style.transform = `scale(${1.16 - 0.16 * ease(ramp(p, 0.04, 1))})`;
       const logoOut = ramp(p, 0.14, 0.4);
       logoEl.style.opacity = String(1 - logoOut);
       logoEl.style.transform = `scale(${1 + logoOut * 0.1})`;
       const introOut = ramp(p, 0.01, 0.12);
       introEl.style.opacity = String(1 - introOut);
       introEl.style.visibility = introOut === 1 ? 'hidden' : 'visible';
-      const show = ramp(p, 0.62, 0.84);
-      revealEl.style.opacity = String(show);
-      revealEl.style.visibility = show === 0 ? 'hidden' : 'visible';
-      revealEl.style.transform = `translate3d(0,${(1 - ease(show)) * 60}px,0)`;
       page.toggleAttribute('data-docked', p > 0.66);
     };
 
     const reset = () => {
       cancelAnimationFrame(frame);
       frame = 0;
-      for (const el of section.querySelectorAll<HTMLElement>('.ap-bar, .ap-bar i, .ap-art, .ap-art-inner, .ap-logo, .ap-intro, .ap-reveal')) {
+      for (const el of section.querySelectorAll<HTMLElement>('.ap-bar, .ap-bar i, .ap-art, .ap-art-inner, .ap-logo, .ap-intro')) {
         el.style.transform = el.style.opacity = el.style.visibility = el.style.clipPath = '';
+        el.style.removeProperty('--show');
       }
     };
     const start = () => {
@@ -138,7 +137,6 @@ export function Aperture({ logo, intro, art, reveal }: { logo: ReactNode; intro:
         <div className="ap-logo">{logo}</div>
         <Bar side="top" /><Bar side="bottom" />
         <div className="ap-intro site-shell">{intro}</div>
-        <div className="ap-reveal site-shell">{reveal}</div>
       </div>
     </section>
   );

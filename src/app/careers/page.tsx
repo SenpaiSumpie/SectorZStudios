@@ -6,9 +6,9 @@ export default function CareersPage() {
   return (
     <>
       <section className="site-shell page-top status-page">
-        <h1 className="heading">A solo studio</h1>
-        <p className="lead">Sector Z Studios is currently one developer, focused on bringing Reverie of Fear to release.</p>
-        <ActionLink href="/games/reverie-of-fear">See Reverie of Fear</ActionLink>
+        <h1 className="heading">No open roles</h1>
+        <p className="lead">There are no roles to apply for at Sector Z Studios right now.</p>
+        <ActionLink href="/games">See the games</ActionLink>
       </section>
     </>
   );

@@ -8,7 +8,9 @@ export const spectrum = [
 // Each page is tuned to its own part of the spectrum. Give a new game its own band here.
 export const bands = {
   studio: { from: 4, to: 7, accent: '#01c7fc' },
-  support: { from: 9, to: 12, accent: '#72f703' },
-  reverie: { from: 16, to: 19, accent: '#ff4a3d' },
+  support: { from: 8, to: 11, accent: '#03f28a' },
+  starSluggers: { from: 12, to: 14, accent: '#fde002' },
+  elmetto: { from: 15, to: 17, accent: '#ff4a3d' },
+  reverie: { from: 18, to: 20, accent: '#ff4fc0' },
 } as const;
 export type Band = keyof typeof bands;

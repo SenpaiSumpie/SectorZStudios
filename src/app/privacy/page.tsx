@@ -11,7 +11,7 @@ export default function PrivacyPage() {
           <p>Last updated: September 30, 2026</p>
           <p>
             This policy covers the Sector Z Studios website. Sector Z Studios is
-            a solo independent game studio. Games and other websites linked here
+            an independent game studio. Games and other websites linked here
             may have their own privacy policies.
           </p>
           <h2 className="text-foreground text-lg font-medium pt-4">When you get in touch</h2>
