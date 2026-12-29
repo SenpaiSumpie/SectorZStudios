@@ -195,7 +195,7 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 
 /* ---------- Stage: one picture fills the screen, a strip picks which ---------- */
 .stage { position: relative; display: flex; align-items: flex-end; height: calc(100svh - var(--header)); min-height: 600px; overflow: hidden; background: var(--surface); }
-.stage-art { position: absolute; inset: 0; }
+.stage-art, .stage-under { position: absolute; inset: 0; }
 .stage-art::after { content: ''; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgb(0 0 0 / 66%) 50%, rgb(0 0 0 / 88%)); }
 .stage-bar { position: relative; display: flex; justify-content: space-between; align-items: flex-end; gap: 28px 6%; padding-bottom: clamp(24px, 4svh, 44px); }
 .stage-copy { flex: 1 1 480px; max-width: 620px; }
@@ -398,6 +398,7 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
   .facts { grid-template-columns: 1fr; gap: 20px; }
   .stage { flex-direction: column; align-items: stretch; height: auto; min-height: 0; background: #000; }
   .stage-art { position: relative; inset: auto; aspect-ratio: 4 / 5; }
+  .stage-under { display: none; }
   .stage-art--whole { aspect-ratio: 16 / 9; }
   .stage-art::after { display: none; }
   .stage-bar, .stage--many .stage-bar { display: flex; flex-direction: column-reverse; align-items: stretch; gap: 24px; padding-block: 12px 64px; }
