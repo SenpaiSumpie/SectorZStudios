@@ -17,7 +17,7 @@ const words = [
 ];
 
 /** The studio name in the logo's lettering. `glow` adds the neon halo and lets it stack on phones. */
-export function Logotype({ glow = false, className }: { glow?: boolean; className?: string }) {
+export function Logotype({ glow = false, id: scope = 'logo', className }: { glow?: boolean; id?: string; className?: string }) {
   return (
     <span role="img" aria-label="Sector Z Studios" className={cn('logotype', glow && 'logotype--glow', className)}>
       {words.map(({ id, width, halo, d }) => (
@@ -25,12 +25,12 @@ export function Logotype({ glow = false, className }: { glow?: boolean; classNam
           {glow && (
             <>
               <defs>
-                <linearGradient id={`halo-${id}`} gradientUnits="userSpaceOnUse" x1="0" x2={width} y1="0" y2="0">
+                <linearGradient id={`${scope}-${id}`} gradientUnits="userSpaceOnUse" x1="0" x2={width} y1="0" y2="0">
                   {halo.map((color, i) => <stop key={color} offset={i / (halo.length - 1)} stopColor={color} />)}
                 </linearGradient>
               </defs>
-              <path className="halo halo--wide" d={d} fill={`url(#halo-${id})`} stroke={`url(#halo-${id})`} />
-              <path className="halo" d={d} fill={`url(#halo-${id})`} stroke={`url(#halo-${id})`} />
+              <path className="halo halo--wide" d={d} fill={`url(#${scope}-${id})`} stroke={`url(#${scope}-${id})`} />
+              <path className="halo" d={d} fill={`url(#${scope}-${id})`} stroke={`url(#${scope}-${id})`} />
             </>
           )}
           <path d={d} fill="currentColor" fillRule="evenodd" />
@@ -38,4 +38,9 @@ export function Logotype({ glow = false, className }: { glow?: boolean; classNam
       ))}
     </span>
   );
+}
+
+/** The logo's Z on its own, for small screens. */
+export function ZMark({ className }: { className?: string }) {
+  return <svg viewBox="0 0 108 97" className={className} aria-hidden="true"><path d="M 7.5 7.6 L 7.2 7.9 7.2 19.2 C 7.2 32.3, 7 31.3, 8.6 31.2 C 13.7 31.1, 50.3 31.8, 50.6 32 C 51 32.4, 50 33.3, 44.7 37.1 C 43.2 38.2, 40.4 40.4, 38.5 42 C 36.6 43.6, 34.7 45.1, 34.2 45.5 C 33.3 46.1, 29.9 48.5, 28.6 49.5 C 28.2 49.8, 26.8 50.9, 25.4 52 C 24 53, 22.3 54.4, 21.5 55 C 18.4 57.4, 15.5 59.6, 14.5 60.3 C 13.9 60.7, 13 61.4, 12.5 61.8 C 12 62.3, 11.2 62.9, 10.8 63.2 C 10.3 63.5, 9.8 63.9, 9.5 64.1 C 8.4 64.9, 6.7 66, 6.2 66.2 C 5.9 66.4, 5.5 66.7, 5.3 67 L 5 67.4 5.1 78.5 C 5.1 85.6, 5.2 89.6, 5.3 89.7 C 5.6 90, 101.1 90.1, 101.5 89.9 C 101.9 89.6, 101.8 65.7, 101.4 65.3 C 101.1 65, 100.3 65, 81.9 65 C 63.3 65, 54.6 64.8, 54.3 64.5 C 54 64.3, 54.5 63.6, 55.5 62.9 C 55.9 62.5, 59.2 60.1, 62.7 57.5 C 69.3 52.5, 71.7 50.7, 75.8 47.5 C 77 46.5, 78.9 45.1, 80 44.4 C 81.1 43.7, 82.7 42.5, 83.6 41.8 C 84.5 41, 85.5 40.2, 85.8 40 C 86.2 39.8, 86.8 39.3, 87.3 38.9 C 87.7 38.5, 88.9 37.6, 89.9 36.9 C 91.9 35.3, 94.4 33.5, 96.2 32.2 C 96.9 31.6, 97.7 31.1, 97.9 30.9 C 98.9 30.5, 99.6 29.6, 99.6 28.9 C 99.6 20.4, 99.3 7.9, 99 7.6 C 98.7 7.2, 8.1 7.2, 7.5 7.6" fill="currentColor" /></svg>;
 }

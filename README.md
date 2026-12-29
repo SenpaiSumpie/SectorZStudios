@@ -45,6 +45,10 @@ After an owner-approved game announcement, add its verified record and reviewed 
 
 The design comes from the studio logo. `src/components/brand/` holds the traced lettering, the 21 colour steps and each page's band of the spectrum. A new game gets its own band in `spectrum.ts`. The standalone logo is `public/brand/sector-z-studios-logo.svg`.
 
+## Motion
+
+The logo's two bars work like shutters: things open from the line between them. `src/components/motion/Aperture.tsx` runs the homepage opening and its scroll. Everything else is CSS in `globals.css`, using scroll-driven animations where the browser supports them. All of it is off for visitors who ask for reduced motion or have JavaScript turned off, and they get a plain layout with the same content.
+
 ## Release
 
 Pushing to `main` deploys to production through Vercel. Run `npm run lint` and `npm run build` first.

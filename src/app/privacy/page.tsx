@@ -1,4 +1,3 @@
-import { PageBar } from '@/components/PageBar';
 import { pageMetadata, supportEmail } from '@/lib/site';
 
 export const metadata = pageMetadata('Privacy Policy', 'How the Sector Z Studios website handles contact messages and website information.', '/privacy');
@@ -6,7 +5,6 @@ export const metadata = pageMetadata('Privacy Policy', 'How the Sector Z Studios
 export default function PrivacyPage() {
   return (
     <>
-      <PageBar />
       <div className="site-shell page-top legal">
         <h1 className="heading">Privacy Policy</h1>
         <div className="space-y-6 text-muted leading-relaxed">

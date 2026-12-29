@@ -6,11 +6,14 @@ import { gameWebsiteUrl, socialLinks } from '@/lib/site';
 export function Signal() {
   return (
     <footer className="site-footer">
-      <SpectrumBar className="footer-bar" />
+      <div className="outro" aria-hidden="true">
+        <SpectrumBar />
+        <div className="site-shell"><Logotype glow id="outro" /></div>
+        <SpectrumBar />
+      </div>
       <div className="site-shell">
         <div className="footer-top">
-          <Link href="/" className="wordmark" aria-label="Sector Z Studios home"><Logotype /></Link>
-          <p>A solo independent game studio.<br />Currently making Reverie of Fear.</p>
+          <p>A solo independent game studio. Currently making Reverie of Fear.</p>
           <nav aria-label="Footer navigation">
             <Link href="/studio">About the studio</Link>
             <Link href="/support">Contact & support</Link>

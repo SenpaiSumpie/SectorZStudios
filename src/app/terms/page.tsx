@@ -1,4 +1,3 @@
-import { PageBar } from '@/components/PageBar';
 import { pageMetadata, supportEmail } from '@/lib/site';
 
 export const metadata = pageMetadata('Website Terms', 'Terms for using the Sector Z Studios website and its development information.', '/terms');
@@ -6,7 +5,6 @@ export const metadata = pageMetadata('Website Terms', 'Terms for using the Secto
 export default function TermsPage() {
   return (
     <>
-      <PageBar />
       <div className="site-shell page-top legal">
         <h1 className="heading">Website Terms</h1>
         <div className="space-y-6 text-muted leading-relaxed">
