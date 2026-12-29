@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sector Z Studios
 
-## Getting Started
+The public website for a solo independent game studio. Reverie of Fear is the sole featured game and the first intended release.
 
-First, run the development server:
+Official domain: **sectorzstudios.com**. Canonical origin: **https://www.sectorzstudios.com**, matching the live apex-to-www redirect verified on September 30, 2026. The dedicated game website is **https://reverieoffear.com**.
 
-```bash
+## Run locally
+
+```powershell
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+For a production preview:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```powershell
+npm run lint
+npm run build
+npm run start -- --port 3105
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Open http://localhost:3105. The existing stack is Next.js App Router, React, TypeScript, and Tailwind CSS. No database, account system, or external service is needed.
 
-## Learn More
+## Content and pages
 
-To learn more about Next.js, take a look at the following resources:
+- `src/data/games.ts`: accurate public game records and media captions. Currently only Reverie of Fear.
+- `src/data/devlog.ts`: intentionally empty until real development articles are ready to publish.
+- `src/lib/site.ts`: canonical origin, game-site destination, and shared metadata.
+- `src/lib/site.ts` also holds `socialLinks`: the footer shows a profile only once it is listed there.
+- `src/app/page.tsx`: studio homepage. `src/app/studio/page.tsx`: solo-developer introduction.
+- `/games` redirects to `/games/reverie-of-fear`. Unknown game/article URLs return 404.
+- `/careers` and `/devlog` are honest status pages, marked noindex and excluded from the sitemap/navigation.
+- Support opens the visitor's email application; the website does not send messages or claim successful delivery.
+- Privacy and terms describe this website's actual behavior. The owner confirmed `support@sectorzstudios.com` for support, privacy, and terms inquiries. The publication report records the separate DNS/delivery limitation.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Artwork and future additions
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+[Artwork provenance](docs/reverie-artwork.md) identifies the original files copied from the ReverieOfFear repository. Illustrations are explicitly labeled artwork, not gameplay screenshots. The game repository is not a runtime dependency and was not modified.
 
-## Deploy on Vercel
+The game premise is grounded in `ReverieOfFear/docs/design/GAME_OVERVIEW.md`: cooperative horror deck-building for 1–5 players inspired by '80s slashers. Do not add unconfirmed dates, platforms, stores, staff, jobs, or fictional updates.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+After an owner-approved game announcement, add its verified record and reviewed media, replace the single-game `/games` redirect with a real index, and update navigation, metadata, and the sitemap. Do not expose private pipeline projects automatically.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Release
+
+Pushing to `main` deploys to production through Vercel. Run `npm run lint` and `npm run build` first.

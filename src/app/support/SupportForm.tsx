@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { Button } from '@/components/ui/Button';
 
-const SUPPORT_EMAIL = 'support@sectorzstudios.com';
+import { supportEmail } from '@/lib/site';
 
 const topics = [
   'Bug report',
@@ -24,7 +24,7 @@ export function SupportForm() {
     const subject = `[${topic}] Support request${name.trim() ? ` from ${name.trim()}` : ''}`;
     const body = message.trim();
 
-    window.location.href = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:${supportEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
 
   const inputClasses =
@@ -86,12 +86,12 @@ export function SupportForm() {
       <p className="text-muted text-sm">
         Submitting opens your email app with the message addressed to{' '}
         <a
-          href={`mailto:${SUPPORT_EMAIL}`}
+          href={`mailto:${supportEmail}`}
           className="text-accent hover:text-accent-hover transition-colors"
         >
-          {SUPPORT_EMAIL}
+          {supportEmail}
         </a>
-        . You can also write to us there directly.
+        . You can also write to me there directly.
       </p>
     </form>
   );

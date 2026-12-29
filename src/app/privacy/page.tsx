@@ -1,40 +1,54 @@
-import type { Metadata } from 'next';
+import { pageMetadata, supportEmail } from '@/lib/site';
 
-export const metadata: Metadata = {
-  title: 'Privacy Policy — Sector Z',
-};
+export const metadata = pageMetadata('Privacy Policy', 'How the Sector Z Studios website handles contact messages and website information.', '/privacy');
 
 export default function PrivacyPage() {
   return (
     <div className="min-h-screen pt-24 lg:pt-32 pb-20">
       <div className="max-w-[65ch] mx-auto px-6 lg:px-8">
-        <h1 className="text-display text-3xl text-foreground mb-8">
-          Privacy Policy
-        </h1>
+        <h1 className="text-display text-3xl text-foreground mb-8">Privacy Policy</h1>
         <div className="space-y-6 text-muted leading-relaxed">
-          <p>Last updated: March 2026</p>
+          <p>Last updated: September 30, 2026</p>
           <p>
-            Sector Z respects your privacy. This policy describes how we collect,
-            use, and protect your information when you visit our website.
+            This policy covers the Sector Z Studios website. Sector Z Studios is
+            a solo independent game studio. Games and other websites linked here
+            may have their own privacy policies.
           </p>
-          <h2 className="text-foreground text-lg font-medium pt-4">Information We Collect</h2>
+          <h2 className="text-foreground text-lg font-medium pt-4">When you get in touch</h2>
           <p>
-            We collect information you provide directly to us, such as when you
-            subscribe to our newsletter or contact us. This may include your
-            email address and any messages you send to us.
+            The contact form prepares a message in your email application. It does
+            not send the message or upload what you type to this website. You
+            choose whether to send it from your email application.
           </p>
-          <h2 className="text-foreground text-lg font-medium pt-4">How We Use Your Information</h2>
           <p>
-            We use the information we collect to provide, maintain, and improve
-            our services, send you updates about our games, and respond to your
-            requests.
+            If you send an email, I receive your email address, your message, and
+            any name or attachments you include. I use this information to respond
+            to your request and handle related follow-up. Email providers process
+            the message as part of delivering and storing email. Please avoid
+            including passwords, payment details, or other sensitive information.
           </p>
-          <h2 className="text-foreground text-lg font-medium pt-4">Contact</h2>
+          <h2 className="text-foreground text-lg font-medium pt-4">Website hosting</h2>
           <p>
-            Questions about this policy? Contact us at{' '}
-            <a href="mailto:privacy@sectorz.games" className="text-accent hover:text-accent-hover transition-colors">
-              privacy@sectorz.games
-            </a>
+            Vercel hosts this website. Hosting services process technical request
+            information, such as IP addresses and browser information, to deliver
+            and secure the site. You can read more in{' '}
+            <a href="https://vercel.com/legal/privacy-notice" className="text-accent hover:text-accent-hover transition-colors">
+              Vercel&apos;s privacy notice
+            </a>.
+          </p>
+          <h2 className="text-foreground text-lg font-medium pt-4">Cookies and subscriptions</h2>
+          <p>
+            This website does not offer accounts or newsletter subscriptions and
+            does not use advertising cookies or visitor analytics scripts.
+            Following a link to another website is subject to that site&apos;s practices.
+          </p>
+          <h2 className="text-foreground text-lg font-medium pt-4">Questions and requests</h2>
+          <p>
+            For privacy questions or to request access, correction, or deletion
+            of information you have sent me, contact{' '}
+            <a href={`mailto:${supportEmail}`} className="text-accent hover:text-accent-hover transition-colors break-words">
+              {supportEmail}
+            </a>.
           </p>
         </div>
       </div>
