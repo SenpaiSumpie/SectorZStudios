@@ -8,6 +8,9 @@ export const catchers = [
 const sum = (key: 'catches' | 'yards' | 'touchdowns' | 'points') => catchers.reduce((n, p) => n + p[key], 0);
 export const base = sum('points');
 
+/** The rival from the game's own week 1, as shown in the screenshots on this site. */
+export const rival = { name: 'Iron Wolves', logo: '/images/elmetto/iron-wolves.webp', score: 97.4 };
+
 type Kind = 'points' | 'mult' | 'times';
 interface Upgrade { id: string; name: string; text: string; color: string; kind: Kind; value: number; gain: string }
 

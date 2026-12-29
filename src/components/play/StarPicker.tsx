@@ -16,16 +16,17 @@ export function StarPicker() {
   const star = stars[at];
   const art = '/images/star-sluggers';
   return (
-    <section className="picker" aria-labelledby="picker-heading" style={{ '--c': star.color } as CSSProperties}>
+    <section id="play" className="picker" aria-labelledby="picker-heading" style={{ '--c': star.color } as CSSProperties}>
       <div className="picker-art" key={star.id}>
         {star.clip
           ? <Loop media={{ src: `${art}/${star.id}.jpg`, video: `/videos/star-sluggers-${star.id}.mp4`, alt: star.name }} sizes="(max-width: 820px) 100vw, 50vw" />
           : <Image src={`${art}/stars/${star.id}.jpg`} alt={star.name} width={720} height={840} sizes="(max-width: 820px) 100vw, 50vw" />}
+        <span className="picker-wipe" aria-hidden="true" />
       </div>
       <div className="picker-info">
         <h2 id="picker-heading" className="sr-only">Meet the stars</h2>
         <div aria-live="polite">
-          <h3 className="heading">{star.name}</h3>
+          <h3 className="heading"><span key={star.id} className="picker-name">{star.name}</span></h3>
           <p className="picker-type"><span>{star.type}</span></p>
           <p className="lead">{star.bio}</p>
         </div>

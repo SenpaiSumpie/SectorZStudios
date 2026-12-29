@@ -26,6 +26,8 @@ export interface Game {
   tagline: string;
   /** The line under the logo on the game's own page. */
   hook: string;
+  /** The homepage button. It lands on the part of the page you can play. */
+  play: string;
   role: 'Developed' | 'Published';
   description: string;
   synopsis: string;
@@ -58,6 +60,7 @@ export const games: Game[] = [
     band: 'reverie',
     tagline: 'Co-op horror deck-builder',
     hook: 'Nobody plays the killer. Everybody fears it.',
+    play: 'Face the Slasher',
     role: 'Developed',
     description: "A cooperative horror deck-builder for 1–5 players, inspired by '80s slashers. No one plays the monster: the Slasher runs itself.",
     synopsis: "Face an unstoppable Slasher alone or with friends. Play as familiar '80s survivor archetypes, build your deck, and work together to survive an escalating night of horror.",
@@ -106,6 +109,7 @@ export const games: Game[] = [
     band: 'starSluggers',
     tagline: 'Arcade baseball',
     hook: 'Arcade baseball with jet skis.',
+    play: 'Meet the stars',
     role: 'Published',
     description: 'Arcade baseball where the outfield might be an ocean, and the shortstop might be an octopus. Coming to Steam.',
     synopsis: 'Arcade baseball where the outfield might be an ocean, and the shortstop might be an octopus. Every ballpark has its own rules, and every star has a swing nobody else can do.',
@@ -145,6 +149,7 @@ export const games: Game[] = [
     band: 'elmetto',
     tagline: 'Fantasy football roguelike',
     hook: 'Draft a team. Break the league.',
+    play: 'Break the scoreboard',
     role: 'Developed',
     description: 'Elmetto is the fantasy football roguelike. Draft a team, stack upgrades, and beat a new rival every week. Coming to Steam.',
     synopsis: 'Draft a team of football players, set your lineup, and watch every play turn into points. Win the week, spend your winnings, and come back with something ridiculous.',

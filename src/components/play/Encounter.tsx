@@ -2,9 +2,31 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import Image from 'next/image';
-import { encounter } from '@/data/encounter';
+import { encounter, type EncounterCard } from '@/data/encounter';
 import { ActionLink } from '@/components/ui/ActionLink';
 import { gameWebsiteUrl } from '@/lib/site';
+
+/** Health and Sanity as pips. The one he takes flashes before it goes dark. */
+function Vitals({ card, answered }: { card: EncounterCard; answered: boolean }) {
+  const { health, sanity, sanityNow = sanity, heal = 0, lose } = card.vitals;
+  const rows = [
+    { name: 'Health', max: health, now: health, lost: lose === 'health' },
+    { name: 'Sanity', max: sanity, now: Math.min(sanity, sanityNow + heal), lost: lose === 'sanity' },
+  ];
+  return (
+    <dl className="vitals" aria-label={card.role}>
+      {rows.map(({ name, max, now, lost }) => {
+        const left = answered && lost ? now - 1 : now;
+        return (
+          <div key={name} className={`vital vital--${name.toLowerCase()}`}>
+            <dt>{name}</dt>
+            <dd><span className="pips" aria-hidden="true">{Array.from({ length: max }, (_, i) => <i key={i} data-full={i < left || undefined} data-lost={(answered && lost && i === left) || undefined} />)}</span><b>{left}<span className="sr-only"> of {max}</span></b></dd>
+          </div>
+        );
+      })}
+    </dl>
+  );
+}
 
 /** A hand of real cards. Play one and the Slasher turns over one of his. */
 export function Encounter() {
@@ -17,16 +39,17 @@ export function Encounter() {
     clearTimeout(timer.current);
     setAt(i);
     setAnswered(false);
-    timer.current = window.setTimeout(() => setAnswered(true), window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 750);
+    timer.current = window.setTimeout(() => setAnswered(true), window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1250);
   };
   const card = at === null ? null : encounter[at];
 
   return (
-    <section className="encounter" aria-labelledby="encounter-heading" data-answered={answered || undefined}>
+    <section id="play" className="encounter" aria-labelledby="encounter-heading" data-answered={answered || undefined} data-waiting={(card && !answered) || undefined} data-hit={(answered && card?.vitals.lose) || undefined}>
       <div className="encounter-scene" aria-hidden="true">
         <Image src="/images/reverie/fog.jpg" alt="" fill sizes="100vw" className="object-cover" />
         <Image src="/images/reverie/angler.webp" alt="" width={955} height={1464} sizes="(max-width: 820px) 60vw, 45vw" className="angler" />
       </div>
+      <div className="encounter-hit" aria-hidden="true" />
       <div className="site-shell encounter-inner">
         <div className="encounter-copy">
           <h2 id="encounter-heading" className="heading">Play a card</h2>
@@ -35,6 +58,7 @@ export function Encounter() {
               ? <p className="lead">{card.reply}</p>
               : <p className="lead">This is The Angler. He drowned in Lake Elaine, and he came back. Whatever you play, he turns over a card of his own.</p>}
           </div>
+          {card && <Vitals key={card.id} card={card} answered={answered} />}
           <div className="encounter-links">
             <ActionLink href={`${gameWebsiteUrl}/cards`}>Browse the cards</ActionLink>
             <ActionLink href={`${gameWebsiteUrl}/deck-builder`} variant="secondary">Build a deck</ActionLink>

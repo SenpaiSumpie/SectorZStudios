@@ -39,3 +39,9 @@ From the game's own website folder, `website/site/`: gameplay clips, ballparks, 
 ## Studio
 
 `studio/desk.png` is pixel art drawn for this site. The monitor shows gameplay from the three games.
+
+## Press downloads
+
+`press/*-press-kit.zip` holds each game's logo, gallery pictures and a facts file. Make them again when the gallery or facts in `src/data/games.ts` change.
+
+The Iron Wolves mark (`elmetto/iron-wolves.webp`) is a made-up team from Elmetto. The 97.4 they score comes from the week 1 screenshots on the same page.

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import Image from 'next/image';
-import { applied, base, catchers, upgrades } from '@/data/elmetto';
+import { applied, base, catchers, rival, upgrades } from '@/data/elmetto';
 
 const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -53,16 +53,26 @@ export function ScoreBuilder() {
 
   const full = held.length === upgrades.length;
   const final = applied(held).at(-1) ?? { points: base, mult: 1 };
+  const finalWon = final.points * final.mult > rival.score;
+  const won = finalWon && total > rival.score;
+  // The bar runs a little past the rival, so beating them is something you can see.
+  const reach = rival.score * 1.25;
   return (
-    <section className="scorer" aria-labelledby="scorer-heading">
+    <section id="play" className="scorer" data-won={won || undefined} aria-labelledby="scorer-heading">
       <div className="scorer-scene" aria-hidden="true">
         <Image src="/images/elmetto/stadium.webp" alt="" fill sizes="100vw" className="object-cover" />
         <Image src="/images/elmetto/showboat.webp" alt="" width={1016} height={1016} sizes="50vw" className="showboat" />
       </div>
       <div className="site-shell scorer-inner">
+        <div className="board" aria-hidden="true">
+          <div className="board-you"><span>You</span><b>{total.toFixed(1)}</b></div>
+          <div className="board-bar" style={{ '--fill': Math.min(1, total / reach), '--mark': rival.score / reach } as CSSProperties}><i /><em>{won ? `Won by ${(total - rival.score).toFixed(1)}` : `${(rival.score - total).toFixed(1)} to go`}</em></div>
+          <div className="board-rival"><Image src={rival.logo} alt="" width={64} height={64} /><span>{rival.name}</span><b>{rival.score.toFixed(1)}</b></div>
+        </div>
+        {won && <p className="victory" aria-hidden="true">Victory</p>}
         <div className="scorer-head">
           <h2 id="scorer-heading" className="heading">Break the scoreboard</h2>
-          <p className="lead">Two receivers had a good Sunday. Now give them upgrades.</p>
+          <p className="lead">Two receivers had a good Sunday, and the Iron Wolves had a better one. Stack upgrades until you beat them.</p>
         </div>
 
         <div className="sum" aria-hidden="true">
@@ -72,7 +82,7 @@ export function ScoreBuilder() {
           <i>=</i>
           <div className="sum-total"><b>{total.toFixed(1)}</b><span>Receiving</span></div>
         </div>
-        <p className="sr-only" aria-live="polite">{`${final.points.toFixed(1)} points times ${final.mult.toFixed(2)} is ${(final.points * final.mult).toFixed(1)}`}</p>
+        <p className="sr-only" aria-live="polite">{`${final.points.toFixed(1)} points times ${final.mult.toFixed(2)} is ${(final.points * final.mult).toFixed(1)}. ${finalWon ? 'Victory. You beat' : 'You are behind'} the ${rival.name}, who have ${rival.score}.`}</p>
 
         <ul className="lines">
           {catchers.map((p) => <li key={p.name}><strong>{p.name}</strong><span>{p.catches} catches, {p.yards} yards, {p.touchdowns} {p.touchdowns === 1 ? 'touchdown' : 'touchdowns'}</span><b>{p.points.toFixed(1)}</b></li>)}

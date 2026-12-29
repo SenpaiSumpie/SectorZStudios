@@ -34,6 +34,7 @@ export default function PressPage() {
             <div>
               <h2 id={`press-${game.slug}`} className="heading">{game.title}</h2>
               <p className="lead">{game.description}</p>
+              <p><a className="action-link action-link--primary" href={`/press/${game.slug}-press-kit.zip`} download><span>Download everything (ZIP)</span></a></p>
               <dl className="facts">{[...game.facts, { name: 'Status', value: game.status }].map(({ name, value }) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl>
             </div>
             <a className="press-logo" href={`/press/${game.slug}-logo.png`} download>

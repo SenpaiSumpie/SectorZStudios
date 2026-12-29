@@ -29,7 +29,7 @@ export default function Home() {
           <Stage items={game.preview} label={`${game.title} pictures`}>
             <h2 id={`${game.slug}-heading`}><Image src={game.logo.src} alt={game.title} width={game.logo.width} height={game.logo.height} sizes="520px" className={`game-logo game-logo--${game.logo.size}`} /></h2>
             <p className="lead">{game.description}</p>
-            <ActionLink href={`/games/${game.slug}`}>{`See ${game.title}`}</ActionLink>
+            <ActionLink href={`/games/${game.slug}#play`}>{game.play}</ActionLink>
           </Stage>
         </section>
       ))}
