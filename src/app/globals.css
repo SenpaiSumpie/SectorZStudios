@@ -223,11 +223,9 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 
 /* ---------- Desk ---------- */
 .desk-section { position: relative; height: calc(100svh - var(--header)); min-height: 600px; overflow: hidden; background: #0d0b1a; }
-/* The wizard is centred, so a short window trims the ceiling and floor instead of the hat. */
-.desk-section--top .desk-scene { bottom: auto; top: 50%; translate: 0 -50%; width: max(100cqw, 210.53cqh); aspect-ratio: 40 / 19; }
 .desk { position: absolute; inset: 0; container-type: size; overflow: hidden; }
 .desk-scene { position: absolute; bottom: 0; right: 0; width: max(100cqw, 177.78cqh); aspect-ratio: 16 / 9; }
-.desk-pixels, .desk-scene > .loop { image-rendering: pixelated; }
+.desk-pixels { image-rendering: pixelated; }
 .desk-screen { position: absolute; left: 59.583%; top: 22.222%; width: 33.334%; height: 33.334%; overflow: hidden; }
 .desk-copy { position: absolute; left: 0; bottom: 0; max-width: min(54%, 1000px); padding: clamp(28px, 3.4vw, 60px) clamp(28px, 3.4vw, 60px) clamp(28px, 3.4vw, 56px) max(var(--gutter), calc((100vw - 1520px) / 2 + var(--gutter))); background: #000; }
 .desk-copy .heading { font-size: clamp(36px, 4.6vw, 80px); }
@@ -417,7 +415,6 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
   .desk { position: relative; inset: auto; height: 92vw; }
   .desk-copy { position: static; max-width: none; padding: 30px var(--gutter) 64px; }
   .desk-section--top .desk-copy { padding-bottom: 0; }
-  .desk-section--top .desk { height: 64vw; }
   .encounter-inner { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; gap: 26px; }
   .encounter-copy { display: contents; }
   .encounter-copy h2 { order: 0; }
