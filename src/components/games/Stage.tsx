@@ -20,13 +20,13 @@ export function Stage({ items, label, children, className }: { items: Media[]; l
         <div className="stage-copy">{children}</div>
         <div className="stage-pick">
           <p className="stage-caption" aria-live="polite">{current.title && <strong>{current.title}</strong>}{current.caption}</p>
-          <div className="thumbs" role="group" aria-label={label}>
+          {items.length > 1 && <div className="thumbs" role="group" aria-label={label}>
             {items.map((item, i) => (
               <button key={item.src} type="button" aria-pressed={i === at} aria-label={item.title ?? item.alt} onClick={() => { if (i !== at) { setLast(at); setAt(i); } }}>
                 <Image src={item.src} alt="" fill sizes="160px" className="object-cover" />
               </button>
             ))}
-          </div>
+          </div>}
         </div>
       </div>
     </div>

@@ -29,7 +29,7 @@ export default function Home() {
           <Stage items={game.preview} label={`${game.title} pictures`}>
             <h2 id={`${game.slug}-heading`}><Image src={game.logo.src} alt={game.title} width={game.logo.width} height={game.logo.height} sizes="520px" className={`game-logo game-logo--${game.logo.size}`} /></h2>
             <p className="lead">{game.description}</p>
-            <ActionLink href={`/games/${game.slug}#play`}>{game.play}</ActionLink>
+            <ActionLink href={`/games/${game.slug}${game.teaser ? '' : '#play'}`}>{game.play}</ActionLink>
           </Stage>
         </section>
       ))}
@@ -38,7 +38,7 @@ export default function Home() {
         <Desk />
         <div className="desk-copy">
           <h2 id="about-heading" className="heading"><Words effect="widen">Small studio, big swings</Words></h2>
-          <p className="lead">Hey, I&apos;m Max. Sometimes making games means surviving an &apos;80s horror movie with friends. Sometimes it means playing baseball on an asteroid.</p>
+          <p className="lead">Hey, I&apos;m Max. Sometimes making games means a dark road with one light on. Sometimes it means playing baseball on an asteroid.</p>
           <ActionLink href="/studio">Read the story</ActionLink>
         </div>
       </section>

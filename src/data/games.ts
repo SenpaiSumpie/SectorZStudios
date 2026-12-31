@@ -26,22 +26,24 @@ export interface Game {
   tagline: string;
   /** The line under the logo on the game's own page. */
   hook: string;
-  /** The homepage button. It lands on the part of the page you can play. */
+  /** Keeps a game a mystery: its page is one picture whose light goes out when you get close. `light` is where the light is, as a share of the picture. */
+  teaser?: { dark: string; light: [x: number, y: number] };
+  /** The homepage button. It lands on the part of the page you can play, or on a teaser's page. */
   play: string;
   role: 'Developed' | 'Published';
   description: string;
-  synopsis: string;
+  synopsis?: string;
   status: string;
   facts: { name: string; value: string }[];
   logo: { src: string; width: number; height: number; size: 'wide' | 'block' };
   hero: Media;
   panel: Media;
-  /** What fills the screen on the homepage. The first is always the game being played, never artwork. */
+  /** What fills the screen on the homepage. The first is the game being played, except on a teaser. */
   preview: Media[];
-  featuresHeading: string;
-  features: { title: string; text: string }[];
+  featuresHeading?: string;
+  features?: { title: string; text: string }[];
   cast?: { heading: string; folder: string; names: [file: string, name: string][] };
-  galleryHeading: string;
+  galleryHeading?: string;
   gallery: Media[];
   websiteUrl?: string;
   /** Live places to follow this game. Check each one opens before adding it. */
@@ -53,55 +55,29 @@ const social = (slug: string, title: string, height = 630) => ({
   url: `/images/${slug}/social.jpg`, width: 1200, height, type: 'image/jpeg', alt: title,
 });
 
+const road: Media = { src: '/images/reverie/road.jpg', video: '/videos/reverie-road.mp4', alt: 'A single light on a forest road at dusk', caption: 'Artwork' };
+
 export const games: Game[] = [
   {
     slug: 'reverie-of-fear',
     title: 'Reverie of Fear',
     band: 'reverie',
-    tagline: 'Co-op horror deck-builder',
-    hook: 'Nobody plays the killer. Everybody fears it.',
-    play: 'Face the Slasher',
+    teaser: { dark: '/images/reverie/road-dark.jpg', light: [973 / 1920, 699 / 1075] },
+    tagline: 'A horror game',
+    hook: "You've been here before.",
+    play: 'Look closer',
     role: 'Developed',
-    description: "A cooperative horror deck-builder for 1–5 players, inspired by '80s slashers. No one plays the monster: the Slasher runs itself.",
-    synopsis: "Face an unstoppable Slasher alone or with friends. Play as familiar '80s survivor archetypes, build your deck, and work together to survive an escalating night of horror.",
+    description: 'A horror game from Sector Z Studios.',
     status: 'In development',
-    facts: [
-      { name: 'Players', value: '1–5, co-op' },
-      { name: 'Genre', value: 'Horror deck-builder' },
-      { name: 'Developed by', value: 'Sector Z Studios' },
-    ],
+    facts: [{ name: 'Developed by', value: 'Sector Z Studios' }],
     logo: { src: '/images/reverie/title.png', width: 1530, height: 277, size: 'wide' },
-    hero: { src: '/images/reverie/hero.jpg', video: '/videos/reverie-hero.mp4', alt: 'A lone survivor on a rain-soaked street beneath a teal sky and red streetlights' },
-    panel: { src: '/images/reverie/panel.jpg', video: '/videos/reverie-panel.mp4', alt: '' },
-    preview: [
-      { whole: true, src: '/images/reverie/gameplay.jpg', alt: 'Two survivors at a dark lakeside campfire, with a hand of cards along the bottom of the screen', caption: 'Gameplay, still in development' },
-      { src: '/images/reverie/lake.jpg', alt: 'Two survivors holding each other at the edge of a dark lake', caption: 'Artwork' },
-      { src: '/images/reverie/hook.jpg', alt: 'A rusted hook hanging beside a cabin door as a survivor looks in', caption: 'Artwork' },
-      { src: '/images/reverie/tapes.jpg', alt: 'A camcorder pointed at a shelf of horror tapes, one of them glowing red', caption: 'Artwork' },
-    ],
-    featuresHeading: 'Your part in the horror',
-    features: [
-      { title: 'Find your role', text: "Step into an '80s slasher archetype and work together to keep your fellow survivors alive." },
-      { title: 'Make every card count', text: 'Build your deck and weigh your next move. The cards in your hand fuel your actions, making every decision part of the fight to survive.' },
-      { title: 'Stay one step ahead', text: 'An automated Slasher keeps the pressure on as the night escalates. No one plays the monster. Everyone faces the same nightmare.' },
-    ],
-    cast: {
-      heading: 'Who makes it to morning?',
-      folder: '/images/reverie',
-      names: [['jock', 'The Jock'], ['nerd', 'The Nerd'], ['popular', 'The Popular'], ['final-girl', 'The Final Girl'], ['class-clown', 'The Class Clown']],
-    },
-    galleryHeading: 'The world of Reverie',
-    gallery: [
-      { src: '/images/reverie/video-store.jpg', alt: 'An empty video store at dusk with tapes scattered across the floor', caption: 'Artwork' },
-      { src: '/images/reverie/lake-man.jpg', alt: 'A drowned man face down in a lake lit by dock lights', caption: 'Artwork' },
-      { whole: true, src: '/images/reverie/gameplay.jpg', alt: 'Two survivors at a dark lakeside campfire, with a hand of cards along the bottom of the screen', caption: 'Gameplay, still in development' },
-      { src: '/images/reverie/dock.jpg', alt: 'A boot smashing through the boards of a dock', caption: 'Artwork' },
-      { src: '/images/reverie/hook.jpg', alt: 'A rusted hook hanging beside a cabin door as a survivor looks in', caption: 'Artwork' },
-      { src: '/images/reverie/survivors.jpg', alt: 'Five survivors standing together under a yellow streetlight in the rain', caption: 'Artwork', position: '50% 30%' },
-    ],
+    hero: road,
+    panel: { src: '/images/reverie/road-panel.jpg', video: '/videos/reverie-road-panel.mp4', alt: '' },
+    preview: [road],
+    gallery: [road],
     websiteUrl: gameWebsiteUrl,
     links: [{ name: 'Website', href: gameWebsiteUrl }],
-    socialImage: social('reverie', 'Reverie of Fear promotional artwork', 673),
+    socialImage: social('reverie', 'Reverie of Fear'),
   },
   {
     slug: 'star-sluggers',

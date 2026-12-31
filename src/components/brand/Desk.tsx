@@ -1,6 +1,6 @@
 import Image from 'next/image';
 
-const screens = ['/images/reverie/gameplay.jpg', '/images/star-sluggers/home_run.jpg', '/images/elmetto/score.jpg'];
+const screens = ['/images/reverie/road.jpg', '/images/star-sluggers/home_run.jpg', '/images/elmetto/score.jpg'];
 
 /** Pixel-art desk late at night, with the three games taking turns on the monitor. */
 export function Desk() {
