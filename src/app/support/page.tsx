@@ -1,30 +1,21 @@
-import type { Metadata } from 'next';
+import { Beam } from '@/components/brand/Beam';
+import { Words } from '@/components/motion/Words';
 import { SupportForm } from './SupportForm';
+import { pageMetadata, supportEmail } from '@/lib/site';
 
-export const metadata: Metadata = {
-  title: 'Support — Sector Z',
-  description:
-    'Get help with Sector Z games. Report bugs, ask about purchases, or send us feedback.',
-};
-
+export const metadata = pageMetadata('Contact & Support', 'Contact Sector Z Studios for help, feedback, or questions about our games.', '/support');
 export default function SupportPage() {
   return (
-    <div className="min-h-screen pt-24 lg:pt-32 pb-20">
-      <div className="max-w-4xl mx-auto px-6 lg:px-8">
-        <header className="mb-16">
-          <h1 className="text-display text-4xl sm:text-5xl lg:text-6xl text-foreground mb-6">
-            Support
-          </h1>
-          <p className="text-muted text-lg max-w-[65ch]">
-            Something broken? Question about a purchase? Tell us what&apos;s
-            going on and we&apos;ll get back to you as soon as we can.
-          </p>
-        </header>
-
-        <section className="max-w-2xl">
-          <SupportForm />
-        </section>
-      </div>
+    <div className="band-support">
+      <Beam band="support" />
+      <section className="site-shell page-top split">
+        <div>
+          <h1 className="heading heading--now"><Words effect="widen">Contact and support</Words></h1>
+          <p className="lead">Something broken? An idea to share? Tell me what&apos;s on your mind and I&apos;ll get back to you as soon as I can.</p>
+          <p>One developer, reading every message.<br /><a href={`mailto:${supportEmail}`}>{supportEmail}</a></p>
+        </div>
+        <SupportForm />
+      </section>
     </div>
   );
 }

@@ -1,173 +1,91 @@
+import type { CSSProperties } from 'react';
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import Link from 'next/link';
 import Image from 'next/image';
 import { games, getGameBySlug } from '@/data/games';
-import { devlogPosts } from '@/data/devlog';
-import { Button } from '@/components/ui/Button';
-import type { Metadata } from 'next';
+import { bands, spectrum } from '@/components/brand/spectrum';
+import { Stage } from '@/components/games/Stage';
+import { Encounter } from '@/components/play/Encounter';
+import { ScoreBuilder } from '@/components/play/ScoreBuilder';
+import { StarPicker } from '@/components/play/StarPicker';
+import { parks } from '@/data/star-sluggers';
+import { Trio } from '@/components/games/Trio';
+import { Loop, PauseButton } from '@/components/motion/Loop';
+import { Words } from '@/components/motion/Words';
+import { ActionLink } from '@/components/ui/ActionLink';
+import { pageMetadata } from '@/lib/site';
 
-interface PageProps {
-  params: Promise<{ slug: string }>;
-}
-
-export async function generateStaticParams() {
-  return games.map((game) => ({ slug: game.slug }));
-}
-
+interface PageProps { params: Promise<{ slug: string }> }
+export function generateStaticParams() { return games.map((game) => ({ slug: game.slug })); }
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const { slug } = await params;
-  const game = getGameBySlug(slug);
-  if (!game) return { title: 'Game Not Found' };
-  return {
-    title: `${game.title} — Sector Z`,
-    description: game.tagline,
-  };
+  const game = getGameBySlug((await params).slug);
+  return game ? pageMetadata(game.title, game.description, `/games/${game.slug}`, game.socialImage) : { title: 'Game not found', robots: { index: false } };
 }
 
 export default async function GamePage({ params }: PageProps) {
-  const { slug } = await params;
-  const game = getGameBySlug(slug);
-
+  const game = getGameBySlug((await params).slug);
   if (!game) notFound();
-
-  const relatedPosts = devlogPosts
-    .filter((p) => p.relatedGame === game.slug)
-    .slice(0, 3);
+  const { logo, cast } = game;
 
   return (
-    <div className="min-h-screen">
-      {/* Hero */}
-      <section className="relative h-[70vh] lg:h-[80vh] flex items-end overflow-hidden">
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{
-            backgroundImage: `url(${game.heroImage})`,
-            backgroundColor: 'var(--surface)',
-          }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent" />
-
-        <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 pb-16 lg:pb-24 w-full">
-          <p className="text-accent text-sm font-medium tracking-widest uppercase mb-3">
-            {game.status} · {game.year}
-          </p>
-          <h1 className="text-display text-5xl sm:text-6xl lg:text-8xl text-foreground mb-4">
-            {game.title}
-          </h1>
-          <div className="flex flex-wrap gap-3 mb-6">
-            {game.genre.map((g) => (
-              <span
-                key={g}
-                className="text-sm text-muted border border-border px-3 py-1"
-              >
-                {g}
-              </span>
-            ))}
-          </div>
-          {game.platforms.length > 0 && (
-            <p className="text-muted text-sm">
-              {game.platforms.join(' · ')}
-            </p>
-          )}
+    <div style={{ '--band': bands[game.band].accent } as CSSProperties}>
+      <section className="game-hero">
+        <div className="game-hero-art"><Loop media={game.hero} sizes="100vw" priority /></div>
+        <div className="site-shell game-hero-copy">
+          <h1><Image src={logo.src} alt={game.title} width={logo.width} height={logo.height} priority sizes="(max-width: 820px) 90vw, 900px" className={`game-logo game-logo--${logo.size}`} /></h1>
+          <p className="hook">{game.hook}</p>
+          <p className="status">{game.status}</p>
+          {game.links.length > 0 && <div className="actions">{game.links.map(({ name, href }, n) => <ActionLink key={name} href={href} variant={n ? 'secondary' : 'primary'}>{name === 'Website' ? 'Visit the game website' : `Follow on ${name}`}</ActionLink>)}</div>}
         </div>
+        <PauseButton />
       </section>
 
-      {/* Synopsis */}
-      <section className="max-w-[65ch] mx-auto px-6 lg:px-8 py-20 lg:py-28">
-        <div className="space-y-6">
-          {game.synopsis.map((paragraph, i) => (
-            <p key={i} className="text-foreground/90 text-lg leading-relaxed">
-              {paragraph}
-            </p>
+      <section className="site-shell statement" aria-label="About the game">
+        <p><Words effect="light">{game.synopsis}</Words></p>
+        <dl className="facts">
+          {game.facts.map(({ name, value }) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}
+        </dl>
+      </section>
+
+      {game.slug === 'reverie-of-fear' && <Encounter />}
+      {game.slug === 'elmetto' && <ScoreBuilder />}
+      {game.slug === 'star-sluggers' && (
+        <>
+          <section aria-labelledby="parks-heading">
+            <Stage items={parks} label="Pick a ballpark" className="stage--parks"><h2 id="parks-heading" className="heading"><span className="line">14 ballparks.</span> <span className="line">14 sets of rules.</span></h2></Stage>
+          </section>
+          <StarPicker />
+        </>
+      )}
+
+      <section className="site-shell section-block" aria-labelledby="features-heading">
+        <h2 id="features-heading" className="heading"><Words effect="widen">{game.featuresHeading}</Words></h2>
+        <div className="experience-list">
+          {game.features.map((item, i) => (
+            <article key={item.title} style={{ '--c': spectrum[bands[game.band].from + (i % 3)] } as CSSProperties}><h3>{item.title}</h3><p>{item.text}</p></article>
           ))}
         </div>
-
-        {/* CTA */}
-        {(game.steamUrl || game.trailerUrl) && (
-          <div className="flex flex-wrap gap-4 mt-12">
-            {game.steamUrl && (
-              <Button variant="solid" size="lg">
-                Wishlist on Steam
-              </Button>
-            )}
-            {game.trailerUrl && (
-              <Button variant="ghost" size="lg">
-                Watch Trailer
-              </Button>
-            )}
-          </div>
-        )}
       </section>
 
-      {/* Screenshots */}
-      {game.screenshots.length > 0 && (
-        <section className="pb-20 lg:pb-28">
-          <div className="max-w-7xl mx-auto px-6 lg:px-8">
-            <div className="flex gap-4 overflow-x-auto pb-4 scrollbar-hide">
-              {game.screenshots.map((src, i) => (
-                <div
-                  key={i}
-                  className="relative flex-shrink-0 w-[400px] lg:w-[600px] aspect-video bg-surface overflow-hidden"
-                >
-                  <Image
-                    src={src}
-                    alt={`${game.title} screenshot ${i + 1}`}
-                    fill
-                    sizes="(min-width: 1024px) 600px, 400px"
-                    className="object-cover"
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
+      {cast && (
+        <section className="section-block cast" aria-labelledby="cast-heading">
+          <h2 id="cast-heading" className="heading site-shell"><Words effect="widen">{cast.heading}</Words></h2>
+          <ul tabIndex={0} aria-labelledby="cast-heading" className="cast-row">
+            {cast.names.map(([file, name]) => (
+              <li key={file}><span className="cast-art"><Image src={`${cast.folder}/${file}.jpg`} alt="" fill sizes="(max-width: 820px) 60vw, 25vw" className="object-cover" /></span>{name}</li>
+            ))}
+          </ul>
         </section>
       )}
 
-      {/* Related Devlog Posts */}
-      {relatedPosts.length > 0 && (
-        <section className="border-t border-border py-20 lg:py-28">
-          <div className="max-w-7xl mx-auto px-6 lg:px-8">
-            <h2 className="text-display text-2xl lg:text-3xl text-foreground mb-10">
-              Development Diary
-            </h2>
-            <div className="space-y-6">
-              {relatedPosts.map((post) => (
-                <Link
-                  key={post.slug}
-                  href={`/devlog/${post.slug}`}
-                  className="block group py-4 border-b border-border hover:border-accent transition-colors"
-                >
-                  <div className="flex justify-between items-center">
-                    <div>
-                      <h3 className="text-foreground group-hover:text-accent transition-colors">
-                        {post.title}
-                      </h3>
-                      <p className="text-muted text-sm mt-1">{post.excerpt}</p>
-                    </div>
-                    <span className="text-muted text-sm hidden sm:block">
-                      {new Date(post.date).toLocaleDateString('en-US', {
-                        month: 'short',
-                        day: 'numeric',
-                        year: 'numeric',
-                      })}
-                    </span>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
+      <section aria-labelledby="gallery-heading">
+        <Stage items={game.gallery} label={`${game.title} pictures`}><h2 id="gallery-heading" className="heading">{game.galleryHeading}</h2></Stage>
+      </section>
 
-      {/* Back link */}
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 pb-20">
-        <Link
-          href="/games"
-          className="text-muted hover:text-accent transition-colors text-sm"
-        >
-          ← All games
-        </Link>
-      </div>
+      <section className="more-games" aria-labelledby="more-heading">
+        <h2 id="more-heading" className="heading site-shell"><Words effect="widen">More games</Words></h2>
+        <Trio games={games.filter((other) => other !== game)} />
+      </section>
     </div>
   );
 }

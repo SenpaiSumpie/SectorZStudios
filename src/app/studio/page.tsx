@@ -1,89 +1,66 @@
-import type { Metadata } from 'next';
+import type { CSSProperties } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
+import { Wizard } from '@/components/brand/Wizard';
+import { bands } from '@/components/brand/spectrum';
+import { Words } from '@/components/motion/Words';
+import { ActionLink } from '@/components/ui/ActionLink';
+import { games } from '@/data/games';
+import { pageMetadata } from '@/lib/site';
 
-export const metadata: Metadata = {
-  title: 'Studio — Sector Z',
-  description: 'Who we are and why we make atmospheric horror games.',
-};
+export const metadata = pageMetadata('About the Studio', 'Meet the independent developer behind Sector Z Studios.', '/studio');
 
-const team = [
-  { name: 'Alex Chen', role: 'Creative Director' },
-  { name: 'Sarah Martinez', role: 'Lead Developer' },
-  { name: 'David Kim', role: 'Art Director' },
-  { name: 'Emma Thompson', role: 'Audio Designer' },
-  { name: 'Marcus Johnson', role: 'Game Designer' },
-  { name: 'Lisa Wang', role: 'Producer' },
-];
-
-const artworks = [
-  '/images/studio/concept-01.png',
-  '/images/studio/concept-02.png',
-  '/images/studio/concept-03.png',
-  '/images/studio/concept-04.png',
-  '/images/studio/concept-05.png',
-  '/images/studio/concept-06.png',
+const roles = [
+  { role: 'Developed', heading: 'Developed by Sector Z' },
+  { role: 'Published', heading: 'Published by Sector Z' },
 ];
 
 export default function StudioPage() {
   return (
-    <div className="min-h-screen pt-24 lg:pt-32 pb-20">
-      {/* Manifesto */}
-      <section className="max-w-4xl mx-auto px-6 lg:px-8 py-16 lg:py-24">
-        <h1 className="text-display text-3xl sm:text-4xl lg:text-5xl text-foreground leading-tight mb-8">
-          We believe the best horror doesn&apos;t scare you — it stays with you.
-        </h1>
-        <div className="max-w-[65ch] space-y-6">
-          <p className="text-muted text-lg leading-relaxed">
-            Sector Z was founded on a simple conviction: that games can be more than entertainment. They can be experiences that reshape how you see the dark.
-          </p>
-          <p className="text-muted text-lg leading-relaxed">
-            Every project we take on starts with a question: what if? What if sound was your only weapon? What if memories could fight back? What if the game learned what scared you? We chase those questions into the unknown and build worlds around what we find.
-          </p>
+    <div className="band-studio">
+      <section className="desk-section desk-section--top" aria-labelledby="studio-heading">
+        <Wizard />
+        <div className="desk-copy">
+          <h1 id="studio-heading" className="heading heading--now"><Words effect="widen">Small studio, big swings</Words></h1>
         </div>
       </section>
 
-      {/* Concept Art Showcase */}
-      <section className="py-16 lg:py-24">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="grid grid-cols-2 lg:grid-cols-3 gap-2">
-            {artworks.map((src, i) => (
-              <div key={i} className="relative aspect-video bg-surface overflow-hidden">
-                <Image
-                  src={src}
-                  alt=""
-                  fill
-                  sizes="(min-width: 1024px) 33vw, 50vw"
-                  className="object-cover"
-                />
-              </div>
-            ))}
+      <section className="site-shell section-block split" aria-labelledby="story-heading">
+        <h2 id="story-heading" className="heading"><Words effect="widen">Hey, I&apos;m Max</Words></h2>
+        <div className="story">
+          <p className="lead">I&apos;m the developer behind Sector Z Studios. I grew up spending countless hours exploring fictional worlds, playing games with friends, and imagining what it would be like to create something of my own. Eventually, I decided to find out.</p>
+          <p>Sector Z Studios is an independent game development and publishing studio built around the kinds of games I love playing. Sometimes that means surviving an &apos;80s horror movie with friends. Sometimes it means playing baseball on an asteroid.</p>
+          <p>There&apos;s a lot I want to make. This is just the beginning.</p>
+        </div>
+      </section>
+
+      {roles.map(({ role, heading }) => {
+        const list = games.filter((game) => game.role === role);
+        return (
+          <section key={role} className="made" aria-labelledby={`${role}-heading`}>
+            <h2 id={`${role}-heading`} className="site-shell">{heading}</h2>
+            <div className="made-row">
+              {list.map((game) => (
+                <Link key={game.slug} href={`/games/${game.slug}`} style={{ '--band': bands[game.band].accent } as CSSProperties}>
+                  <Image src={game.hero.src} alt="" fill sizes={list.length > 1 ? '(max-width: 820px) 100vw, 50vw' : '100vw'} className="object-cover" />
+                  <Image src={game.logo.src} alt={game.title} width={game.logo.width} height={game.logo.height} sizes="420px" className={`game-logo game-logo--${game.logo.size}`} />
+                  {role === 'Published' && <span>Developed by Green Paint Productions</span>}
+                </Link>
+              ))}
+            </div>
+          </section>
+        );
+      })}
+
+      <section className="site-shell section-block split" aria-labelledby="contact-heading">
+        <h2 id="contact-heading" className="heading"><Words effect="widen">Say hello</Words></h2>
+        <div>
+          <p className="lead">Questions, feedback, or a game that needs fixing: it all reaches me. Writing about the games? Logos and screenshots are on the press page.</p>
+          <div className="actions">
+            <ActionLink href="/support">Contact and support</ActionLink>
+            <ActionLink href="/press" variant="secondary">Press kit</ActionLink>
           </div>
         </div>
-      </section>
-
-      {/* Team */}
-      <section className="max-w-4xl mx-auto px-6 lg:px-8 py-16 lg:py-24">
-        <h2 className="text-display text-2xl lg:text-3xl text-foreground mb-10">
-          Team
-        </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-y-6 gap-x-12">
-          {team.map((member) => (
-            <div key={member.name}>
-              <p className="text-foreground font-medium">{member.name}</p>
-              <p className="text-muted text-sm">{member.role}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Press Kit */}
-      <section className="max-w-4xl mx-auto px-6 lg:px-8 py-8">
-        <p className="text-muted text-sm">
-          Press inquiries:{' '}
-          <a href="mailto:press@sectorz.studio" className="text-accent hover:text-accent-hover transition-colors">
-            press@sectorz.studio
-          </a>
-        </p>
       </section>
     </div>
   );

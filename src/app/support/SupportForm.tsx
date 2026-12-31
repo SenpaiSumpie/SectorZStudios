@@ -3,7 +3,10 @@
 import { useState } from 'react';
 import { Button } from '@/components/ui/Button';
 
-const SUPPORT_EMAIL = 'support@sectorzstudios.com';
+import { games } from '@/data/games';
+import { supportEmail } from '@/lib/site';
+
+const subjects = [...games.map(({ title }) => title), 'The studio or something else'];
 
 const topics = [
   'Bug report',
@@ -14,6 +17,7 @@ const topics = [
 ];
 
 export function SupportForm() {
+  const [game, setGame] = useState(subjects[0]);
   const [topic, setTopic] = useState(topics[0]);
   const [name, setName] = useState('');
   const [message, setMessage] = useState('');
@@ -21,10 +25,10 @@ export function SupportForm() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
-    const subject = `[${topic}] Support request${name.trim() ? ` from ${name.trim()}` : ''}`;
+    const subject = `[${game}] ${topic}${name.trim() ? ` from ${name.trim()}` : ''}`;
     const body = message.trim();
 
-    window.location.href = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:${supportEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
 
   const inputClasses =
@@ -32,6 +36,24 @@ export function SupportForm() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
+      <div>
+        <label htmlFor="support-game" className="block text-sm text-foreground mb-2">
+          Game
+        </label>
+        <select
+          id="support-game"
+          value={game}
+          onChange={(e) => setGame(e.target.value)}
+          className={inputClasses}
+        >
+          {subjects.map((t) => (
+            <option key={t} value={t}>
+              {t}
+            </option>
+          ))}
+        </select>
+      </div>
+
       <div>
         <label htmlFor="support-topic" className="block text-sm text-foreground mb-2">
           Topic
@@ -86,12 +108,12 @@ export function SupportForm() {
       <p className="text-muted text-sm">
         Submitting opens your email app with the message addressed to{' '}
         <a
-          href={`mailto:${SUPPORT_EMAIL}`}
+          href={`mailto:${supportEmail}`}
           className="text-accent hover:text-accent-hover transition-colors"
         >
-          {SUPPORT_EMAIL}
+          {supportEmail}
         </a>
-        . You can also write to us there directly.
+        . You can also write to me there directly.
       </p>
     </form>
   );
