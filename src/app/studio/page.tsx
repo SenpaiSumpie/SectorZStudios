@@ -29,7 +29,7 @@ export default function StudioPage() {
         <h2 id="story-heading" className="heading"><Words effect="widen">Hey, I&apos;m Max</Words></h2>
         <div className="story">
           <p className="lead">I&apos;m the developer behind Sector Z Studios. I grew up spending countless hours exploring fictional worlds, playing games with friends, and imagining what it would be like to create something of my own. Eventually, I decided to find out.</p>
-          <p>Sector Z Studios is an independent game development and publishing studio built around the kinds of games I love playing. Sometimes that means surviving an &apos;80s horror movie with friends. Sometimes it means playing baseball on an asteroid.</p>
+          <p>Sector Z Studios is an independent game development and publishing studio built around the kinds of games I love playing. Sometimes that means a dark road with one light on. Sometimes it means playing baseball on an asteroid.</p>
           <p>There&apos;s a lot I want to make. This is just the beginning.</p>
         </div>
       </section>

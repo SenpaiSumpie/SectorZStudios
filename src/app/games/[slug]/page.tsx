@@ -5,15 +5,16 @@ import Image from 'next/image';
 import { games, getGameBySlug } from '@/data/games';
 import { bands, spectrum } from '@/components/brand/spectrum';
 import { Stage } from '@/components/games/Stage';
-import { Encounter } from '@/components/play/Encounter';
 import { ScoreBuilder } from '@/components/play/ScoreBuilder';
 import { StarPicker } from '@/components/play/StarPicker';
 import { parks } from '@/data/star-sluggers';
+import { Torch } from '@/components/games/Torch';
 import { Trio } from '@/components/games/Trio';
 import { Loop, PauseButton } from '@/components/motion/Loop';
 import { Words } from '@/components/motion/Words';
 import { ActionLink } from '@/components/ui/ActionLink';
 import { pageMetadata } from '@/lib/site';
+import { cn } from '@/lib/utils';
 
 interface PageProps { params: Promise<{ slug: string }> }
 export function generateStaticParams() { return games.map((game) => ({ slug: game.slug })); }
@@ -29,8 +30,9 @@ export default async function GamePage({ params }: PageProps) {
 
   return (
     <div style={{ '--band': bands[game.band].accent } as CSSProperties}>
-      <section className="game-hero">
+      <section className={cn('game-hero', game.teaser && 'game-hero--teaser')}>
         <div className="game-hero-art"><Loop media={game.hero} sizes="100vw" priority /></div>
+        {game.teaser && <Torch {...game.teaser} />}
         <div className="site-shell game-hero-copy">
           <h1><Image src={logo.src} alt={game.title} width={logo.width} height={logo.height} priority sizes="(max-width: 820px) 90vw, 900px" className={`game-logo game-logo--${logo.size}`} /></h1>
           <p className="hook">{game.hook}</p>
@@ -40,14 +42,13 @@ export default async function GamePage({ params }: PageProps) {
         <PauseButton />
       </section>
 
-      <section className="site-shell statement" aria-label="About the game">
+      {game.synopsis && <section className="site-shell statement" aria-label="About the game">
         <p><Words effect="light">{game.synopsis}</Words></p>
         <dl className="facts">
           {game.facts.map(({ name, value }) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}
         </dl>
-      </section>
+      </section>}
 
-      {game.slug === 'reverie-of-fear' && <Encounter />}
       {game.slug === 'elmetto' && <ScoreBuilder />}
       {game.slug === 'star-sluggers' && (
         <>
@@ -58,14 +59,14 @@ export default async function GamePage({ params }: PageProps) {
         </>
       )}
 
-      <section className="site-shell section-block" aria-labelledby="features-heading">
-        <h2 id="features-heading" className="heading"><Words effect="widen">{game.featuresHeading}</Words></h2>
+      {game.features && <section className="site-shell section-block" aria-labelledby="features-heading">
+        <h2 id="features-heading" className="heading"><Words effect="widen">{game.featuresHeading!}</Words></h2>
         <div className="experience-list">
           {game.features.map((item, i) => (
             <article key={item.title} style={{ '--c': spectrum[bands[game.band].from + (i % 3)] } as CSSProperties}><h3>{item.title}</h3><p>{item.text}</p></article>
           ))}
         </div>
-      </section>
+      </section>}
 
       {cast && (
         <section className="section-block cast" aria-labelledby="cast-heading">
@@ -78,9 +79,9 @@ export default async function GamePage({ params }: PageProps) {
         </section>
       )}
 
-      <section aria-labelledby="gallery-heading">
+      {game.galleryHeading && <section aria-labelledby="gallery-heading">
         <Stage items={game.gallery} label={`${game.title} pictures`}><h2 id="gallery-heading" className="heading">{game.galleryHeading}</h2></Stage>
-      </section>
+      </section>}
 
       <section className="more-games" aria-labelledby="more-heading">
         <h2 id="more-heading" className="heading site-shell"><Words effect="widen">More games</Words></h2>

@@ -4,22 +4,14 @@ Everything comes from the games themselves. Nothing here is stock.
 
 ## Reverie of Fear
 
-From `apps/web/public/` in the ReverieOfFear repository.
+A teaser for now: one picture, the logo, and no details about the game anywhere on the site.
 
 | Local file | Source | What it is |
 | --- | --- | --- |
-| title.png | title_logo.png | Title logo |
-| hero, panel (jpg and mp4) | hero/parallax-bg, -mid, -fg.png | Artwork. The three layers drift, with rain and lightning added |
-| jock, nerd, popular, final-girl, class-clown | art/2x3/ | Character artwork |
-| slasher, saving-friend | art/2x3/slasher-1.png, saving-friend.png | Artwork |
-| survivors | art/3x2/survivors-2.png | Artwork |
-| video-store | art/bg/ | Artwork |
-| fog, dock, hook, lake, lake-man | game client, `reveals/encounter/` | Artwork, enlarged from 800 px |
-| tapes | game client, `textures/ui/social_banner.png` | Artwork |
-| angler.webp | game client, `characters/slashers/angler_revenant.png` | The Angler, cut out from its green background |
-| cards/ | art/cards/ and the game client's card back | Card artwork |
-| gameplay.jpg | The game client, run on December 29, 2026 | Gameplay, from a staged five-player match |
-| social.jpg | hero/rof-hero-desktop.png | Link preview |
+| title.png | title_logo.png in the game's website folder | Title logo |
+| road, road-panel (jpg and mp4) | Game artwork, enlarged from 800 px | Artwork. The mist drifts and the light fails and comes back |
+| road-dark.jpg | The same picture, repainted for this site | The road with the light out |
+| social.jpg | road.jpg with the logo | Link preview |
 
 ## Star Sluggers
 
