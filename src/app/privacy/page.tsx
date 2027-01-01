@@ -12,7 +12,8 @@ export default function PrivacyPage() {
           <p>
             This policy covers the Sector Z Studios website. Sector Z Studios is
             an independent game studio. Games and other websites linked here
-            may have their own privacy policies.
+            may have their own privacy policies. Elmetto&apos;s is{' '}
+            <a href="/elmetto/privacy" className="text-accent hover:text-accent-hover transition-colors">here</a>.
           </p>
           <h2 className="text-foreground text-lg font-medium pt-4">When you get in touch</h2>
           <p>
