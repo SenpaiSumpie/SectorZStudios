@@ -4,7 +4,11 @@ export const siteOrigin = 'https://www.sectorzstudios.com';
 export const gameWebsiteUrl = 'https://reverieoffear.com';
 export const supportEmail = 'support@sectorzstudios.com';
 // Studio profiles shown in the footer. Add an entry only once the account is live.
-export const socialLinks: { name: string; href: string }[] = [];
+export const socialLinks: { name: string; href: string }[] = [
+  { name: 'YouTube', href: 'https://www.youtube.com/channel/UC9BZAcyQi3RLf3nrxHp7vzQ' },
+  { name: 'Instagram', href: 'https://www.instagram.com/sectorzstudios/' },
+  { name: 'X', href: 'https://x.com/SectorZStudios' },
+];
 export const studioSocialImage = {
   url: '/brand/social.png',
   width: 1200,
